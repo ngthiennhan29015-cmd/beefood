@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BeeFood – Đồ Ăn Nhanh Ngon Nhất</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>window.addEventListener('load', () => emailjs.init({publicKey: "YOUR_PUBLIC_KEY"}));</script>
+</head>
+<body>
+
+<!-- HEADER / NAVBAR -->
+<header class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <svg class="logo-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#e8001d"/>
+        <!-- Body -->
+        <ellipse cx="50" cy="60" rx="18" ry="22" fill="#FFD100"/>
+        <!-- Stripes -->
+        <ellipse cx="50" cy="60" rx="18" ry="22" fill="none" stroke="#1a1a2e" stroke-width="3.5"/>
+        <line x1="32" y1="55" x2="68" y2="55" stroke="#1a1a2e" stroke-width="3.5"/>
+        <line x1="33" y1="63" x2="67" y2="63" stroke="#1a1a2e" stroke-width="3.5"/>
+        <!-- Head -->
+        <circle cx="50" cy="36" r="14" fill="#FFD100"/>
+        <circle cx="50" cy="36" r="14" fill="none" stroke="#1a1a2e" stroke-width="2.5"/>
+        <!-- Eyes -->
+        <circle cx="44" cy="33" r="4" fill="white"/>
+        <circle cx="56" cy="33" r="4" fill="white"/>
+        <circle cx="45" cy="34" r="2.2" fill="#1a1a2e"/>
+        <circle cx="57" cy="34" r="2.2" fill="#1a1a2e"/>
+        <!-- Smile -->
+        <path d="M43 41 Q50 47 57 41" stroke="#1a1a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Antennae -->
+        <line x1="44" y1="23" x2="38" y2="14" stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="37" cy="13" r="3" fill="#e8001d"/>
+        <line x1="56" y1="23" x2="62" y2="14" stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="63" cy="13" r="3" fill="#e8001d"/>
+        <!-- Wings -->
+        <ellipse cx="32" cy="48" rx="12" ry="7" fill="rgba(255,255,255,0.7)" stroke="#1a1a2e" stroke-width="1.5" transform="rotate(-20 32 48)"/>
+        <ellipse cx="68" cy="48" rx="12" ry="7" fill="rgba(255,255,255,0.7)" stroke="#1a1a2e" stroke-width="1.5" transform="rotate(20 68 48)"/>
+      </svg>
+      <span class="logo-text">BeeFood</span>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-vi="Trang Chủ" data-en="Home">Trang Chủ</a>
+      <a href="#about" data-vi="Về BeeFood" data-en="About BeeFood">Về BeeFood</a>
+      <a href="#menu" data-vi="Thực Đơn" data-en="Menu">Thực Đơn</a>
+      <a href="#combo" data-vi="Khuyến Mãi" data-en="Promotions">Khuyến Mãi</a>
+      <a href="#services" data-vi="Dịch Vụ" data-en="Services">Dịch Vụ</a>
+      <a href="#news" data-vi="Tin Tức" data-en="News">Tin Tức</a>
+      <a href="#stores" data-vi="Cửa Hàng" data-en="Stores">Cửa Hàng</a>
+      <a href="#contact" data-vi="Liên Hệ" data-en="Contact">Liên Hệ</a>
+      <a href="#recruit" data-vi="Tuyển Dụng" data-en="Careers">Tuyển Dụng</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Language Toggle -->
+      <div class="lang-toggle" id="langToggle">
+        <span class="lang-opt active" id="langVI" onclick="setLang('vi')">VI</span>
+        <span class="lang-sep">|</span>
+        <span class="lang-opt" id="langEN" onclick="setLang('en')">EN</span>
+      </div>
+      <button class="cart-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="order-btn" data-vi="Đặt Hàng Ngay" data-en="Order Now">Đặt Hàng Ngay</button>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU DRAWER -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-header">
+    <div class="logo">
+      <svg class="logo-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#e8001d"/>
+        <!-- Body -->
+        <ellipse cx="50" cy="60" rx="18" ry="22" fill="#FFD100"/>
+        <!-- Stripes -->
+        <ellipse cx="50" cy="60" rx="18" ry="22" fill="none" stroke="#1a1a2e" stroke-width="3.5"/>
+        <line x1="32" y1="55" x2="68" y2="55" stroke="#1a1a2e" stroke-width="3.5"/>
+        <line x1="33" y1="63" x2="67" y2="63" stroke="#1a1a2e" stroke-width="3.5"/>
+        <!-- Head -->
+        <circle cx="50" cy="36" r="14" fill="#FFD100"/>
+        <circle cx="50" cy="36" r="14" fill="none" stroke="#1a1a2e" stroke-width="2.5"/>
+        <!-- Eyes -->
+        <circle cx="44" cy="33" r="4" fill="white"/>
+        <circle cx="56" cy="33" r="4" fill="white"/>
+        <circle cx="45" cy="34" r="2.2" fill="#1a1a2e"/>
+        <circle cx="57" cy="34" r="2.2" fill="#1a1a2e"/>
+        <!-- Smile -->
+        <path d="M43 41 Q50 47 57 41" stroke="#1a1a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Antennae -->
+        <line x1="44" y1="23" x2="38" y2="14" stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="37" cy="13" r="3" fill="#e8001d"/>
+        <line x1="56" y1="23" x2="62" y2="14" stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="63" cy="13" r="3" fill="#e8001d"/>
+        <!-- Wings -->
+        <ellipse cx="32" cy="48" rx="12" ry="7" fill="rgba(255,255,255,0.7)" stroke="#1a1a2e" stroke-width="1.5" transform="rotate(-20 32 48)"/>
+        <ellipse cx="68" cy="48" rx="12" ry="7" fill="rgba(255,255,255,0.7)" stroke="#1a1a2e" stroke-width="1.5" transform="rotate(20 68 48)"/>
+      </svg>
+      <span class="logo-text">BeeFood</span>
+    </div>
+    <button class="drawer-close" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#home" onclick="toggleMenu()" data-vi="🏠 Trang Chủ" data-en="🏠 Home">🏠 Trang Chủ</a>
+    <a href="#about" onclick="toggleMenu()" data-vi="🐝 Về BeeFood" data-en="🐝 About BeeFood">🐝 Về BeeFood</a>
+    <a href="#menu" onclick="toggleMenu()" data-vi="🍔 Thực Đơn" data-en="🍔 Menu">🍔 Thực Đơn</a>
+    <a href="#combo" onclick="toggleMenu()" data-vi="🎁 Khuyến Mãi" data-en="🎁 Promotions">🎁 Khuyến Mãi</a>
+    <a href="#services" onclick="toggleMenu()" data-vi="⚙️ Dịch Vụ" data-en="⚙️ Services">⚙️ Dịch Vụ</a>
+    <a href="#news" onclick="toggleMenu()" data-vi="📰 Tin Tức" data-en="📰 News">📰 Tin Tức</a>
+    <a href="#stores" onclick="toggleMenu()" data-vi="📍 Cửa Hàng" data-en="📍 Stores">📍 Cửa Hàng</a>
+    <a href="#contact" onclick="toggleMenu()" data-vi="📞 Liên Hệ" data-en="📞 Contact">📞 Liên Hệ</a>
+    <a href="#recruit" onclick="toggleMenu()" data-vi="💼 Tuyển Dụng" data-en="💼 Careers">💼 Tuyển Dụng</a>
+  </nav>
+  <div class="drawer-lang">
+    <button onclick="setLang('vi'); toggleMenu()">🇻🇳 Tiếng Việt</button>
+    <button onclick="setLang('en'); toggleMenu()">🇺🇸 English</button>
+  </div>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleMenu()"></div>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-bg-shapes">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 <span data-vi="Ưu đãi hôm nay – Giảm 20%" data-en="Today's Deal – 20% Off">Ưu đãi hôm nay – Giảm 20%</span></div>
+    <h1 class="hero-title" data-vi="Thức Ăn<br/><span class='highlight'>Nhanh</span><br/>Ngon Số 1" data-en="Fast Food<br/><span class='highlight'>Delicious</span><br/>Number 1">Thức Ăn<br/><span class="highlight">Nhanh</span><br/>Ngon Số 1</h1>
+    <p class="hero-sub" data-vi="Hương vị đậm đà, giao hàng siêu tốc – BeeFood luôn sẵn sàng phục vụ bạn mọi lúc mọi nơi!" data-en="Bold flavors, super-fast delivery – BeeFood is always ready to serve you anytime, anywhere!">Hương vị đậm đà, giao hàng siêu tốc – BeeFood luôn sẵn sàng phục vụ bạn mọi lúc mọi nơi!</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})"><span data-vi="Xem Thực Đơn" data-en="See Menu">Xem Thực Đơn</span> <i class="fas fa-arrow-right"></i></button>
+      <button class="btn-outline" onclick="document.getElementById('stores').scrollIntoView({behavior:'smooth'})"><span data-vi="Tìm Cửa Hàng" data-en="Find Store">Tìm Cửa Hàng</span> <i class="fas fa-map-marker-alt"></i></button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>50+</strong><span data-vi="Chi nhánh" data-en="Branches">Chi nhánh</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>1M+</strong><span data-vi="Khách hàng" data-en="Customers">Khách hàng</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>4.9⭐</strong><span data-vi="Đánh giá" data-en="Rating">Đánh giá</span></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-plate">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=280&h=280&fit=crop&crop=center" alt="Burger" class="hero-food-img"/>
+      <div class="orbit-item orbit1"><img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=70&h=70&fit=crop" alt="Fries"/></div>
+      <div class="orbit-item orbit2"><img src="https://images.unsplash.com/photo-1625938144755-652e08e359b7?w=70&h=70&fit=crop" alt="Drink"/></div>
+      <div class="orbit-item orbit3"><img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c3?w=70&h=70&fit=crop" alt="Chicken"/></div>
+      <div class="orbit-item orbit4"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=70&h=70&fit=crop" alt="Burger2"/></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNERS -->
+<section class="promos" id="combo">
+  <div class="promo-hero-card">
+    <img class="promo-hero-bg" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&h=400&fit=crop&crop=center" alt="Burger"/>
+    <div class="promo-hero-overlay"></div>
+    <div class="promo-hero-content">
+      <span class="promo-pill hot">🔥 HOT DEAL</span>
+      <h3 data-vi="Burger Đặc Biệt" data-en="Special Burger">Burger Đặc Biệt</h3>
+      <p data-vi="Mua 1 tặng 1 mỗi thứ 3 hàng tuần" data-en="Buy 1 Get 1 every Tuesday">Mua 1 tặng 1 mỗi thứ 3 hàng tuần</p>
+      <div class="promo-hero-cta">
+        <span class="promo-discount-badge">-50%</span>
+        <button class="promo-cta-btn" onclick="addToCart('Bee Burger Classic',49000)">Đặt Ngay <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+    <img class="promo-hero-food" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=320&h=320&fit=crop&crop=center" alt="Burger"/>
+  </div>
+
+  <div class="promo-side-cards">
+    <div class="promo-side-card gold">
+      <img class="promo-side-bg" src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=600&h=340&fit=crop&crop=center" alt="Chicken"/>
+      <div class="promo-side-overlay gold-overlay"></div>
+      <div class="promo-side-content">
+        <span class="promo-pill sale">🍗 SALE</span>
+        <h3 data-vi="Gà Rán Giòn" data-en="Crispy Fried Chicken">Gà Rán Giòn</h3>
+        <p data-vi="Giảm 30% cho combo gia đình" data-en="30% off family combos">Giảm 30% combo gia đình</p>
+        <div class="promo-side-meta">
+          <span class="promo-old-price">65.000đ</span>
+          <span class="promo-new-price">45.500đ</span>
+        </div>
+        <button class="promo-cta-btn dark" onclick="addToCart('Gà Rán Giòn Bee',45500)">Thêm Vào Giỏ</button>
+      </div>
+    </div>
+    <div class="promo-side-card night">
+      <img class="promo-side-bg" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=340&fit=crop&crop=center" alt="Party"/>
+      <div class="promo-side-overlay night-overlay"></div>
+      <div class="promo-side-content">
+        <span class="promo-pill new">✨ MỚI</span>
+        <h3 data-vi="Sinh Nhật Vui" data-en="Happy Birthday">Sinh Nhật Vui</h3>
+        <p data-vi="Đặt tiệc – nhận quà đặc biệt từ BeeFood" data-en="Book a party – get special gifts">Đặt tiệc nhận quà đặc biệt</p>
+        <div class="promo-side-meta">
+          <span class="promo-gift-tag">🎁 Free bánh kem</span>
+        </div>
+        <button class="promo-cta-btn light" onclick="openPartyModal()">Đặt Tiệc Ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="promo-timer-strip">
+    <span class="timer-label">⏳ Ưu đãi kết thúc sau:</span>
+    <div class="timer-boxes">
+      <div class="tbox"><span id="ptHour">00</span><small>Giờ</small></div>
+      <div class="tsep">:</div>
+      <div class="tbox"><span id="ptMin">00</span><small>Phút</small></div>
+      <div class="tsep">:</div>
+      <div class="tbox"><span id="ptSec">00</span><small>Giây</small></div>
+    </div>
+    <span class="timer-code">Dùng mã: <strong>BEEHOT50</strong></span>
+  </div>
+</section>
+
+<style>
+.promos {
+  max-width: 1200px; margin: 0 auto;
+  padding: 40px 24px 0;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.promo-hero-card {
+  position: relative; border-radius: 24px; overflow: hidden;
+  height: 260px; display: flex; align-items: center;
+  box-shadow: 0 12px 40px rgba(232,0,29,0.22); cursor: pointer;
+}
+.promo-hero-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; filter: brightness(.42) saturate(1.2);
+  transition: transform .5s;
+}
+.promo-hero-card:hover .promo-hero-bg { transform: scale(1.04); }
+.promo-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(232,0,29,.82) 0%, rgba(20,10,10,.3) 60%, transparent 100%);
+}
+.promo-hero-content {
+  position: relative; z-index: 2;
+  padding: 36px 40px;
+  display: flex; flex-direction: column; gap: 10px; flex: 1;
+}
+.promo-hero-content h3 { font-size: 2rem; font-weight: 900; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.3); line-height: 1.1; }
+.promo-hero-content p { color: rgba(255,255,255,.85); font-size: 1rem; font-weight: 600; }
+.promo-hero-cta { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
+.promo-discount-badge { background: #FFD100; color: #1a1a2e; font-size: 1.25rem; font-weight: 900; padding: 6px 16px; border-radius: 30px; box-shadow: 0 4px 12px rgba(255,209,0,.5); }
+.promo-hero-food {
+  position: absolute; right: -10px; bottom: -10px;
+  width: 240px; height: 240px; object-fit: cover; border-radius: 50%;
+  box-shadow: -8px 0 40px rgba(0,0,0,.3); z-index: 2; opacity: .92;
+}
+@media(max-width:680px){
+  .promo-hero-food { display: none; }
+  .promo-hero-content { padding: 24px 22px; }
+  .promo-hero-content h3 { font-size: 1.4rem; }
+  .promo-hero-card { height: 210px; }
+}
+.promo-side-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media(max-width:600px){ .promo-side-cards { grid-template-columns: 1fr; } }
+.promo-side-card {
+  position: relative; border-radius: 20px; overflow: hidden;
+  height: 220px; display: flex; align-items: flex-end;
+  cursor: pointer; box-shadow: 0 8px 28px rgba(0,0,0,.14);
+  transition: transform .28s, box-shadow .28s;
+}
+.promo-side-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,.2); }
+.promo-side-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.promo-side-card:hover .promo-side-bg { transform: scale(1.06); }
+.promo-side-overlay { position: absolute; inset: 0; }
+.gold-overlay { background: linear-gradient(to top, rgba(160,90,0,.9) 0%, rgba(220,140,0,.3) 55%, transparent 100%); }
+.night-overlay { background: linear-gradient(to top, rgba(20,10,50,.92) 0%, rgba(80,20,140,.35) 55%, transparent 100%); }
+.promo-side-content { position: relative; z-index: 2; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.promo-side-content h3 { font-size: 1.2rem; font-weight: 900; color: #fff; }
+.promo-side-content p { color: rgba(255,255,255,.8); font-size: .85rem; font-weight: 600; }
+.promo-side-meta { display: flex; align-items: center; gap: 10px; }
+.promo-old-price { color: rgba(255,255,255,.5); font-size: .82rem; text-decoration: line-through; }
+.promo-new-price { color: #FFD100; font-size: 1.1rem; font-weight: 900; }
+.promo-gift-tag { background: rgba(255,255,255,.15); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: .8rem; font-weight: 700; border: 1px solid rgba(255,255,255,.3); }
+.promo-pill { display: inline-flex; align-items: center; gap: 5px; font-size: .72rem; font-weight: 800; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; width: fit-content; letter-spacing: .05em; }
+.promo-pill.hot { background: #FFD100; color: #1a1a2e; }
+.promo-pill.sale { background: #fff; color: #e8001d; }
+.promo-pill.new { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.45); backdrop-filter: blur(4px); }
+.promo-cta-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 20px; border-radius: 30px; border: none; font-weight: 800; font-size: .88rem; cursor: pointer; transition: transform .2s, box-shadow .2s; background: #fff; color: #e8001d; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.promo-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+.promo-cta-btn.dark { background: #1a1a2e; color: #FFD100; }
+.promo-cta-btn.light { background: rgba(255,255,255,.18); color: #fff; border: 1.5px solid rgba(255,255,255,.5); backdrop-filter: blur(4px); }
+.promo-timer-strip { background: linear-gradient(135deg, #1a1a2e, #2d1a4e); border-radius: 16px; padding: 16px 28px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; box-shadow: 0 6px 24px rgba(20,10,50,.25); }
+.timer-label { color: rgba(255,255,255,.75); font-size: .88rem; font-weight: 700; white-space: nowrap; }
+.timer-boxes { display: flex; align-items: center; gap: 6px; }
+.tbox { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 8px 14px; text-align: center; min-width: 54px; }
+.tbox span { display: block; font-size: 1.35rem; font-weight: 900; color: #FFD100; line-height: 1; }
+.tbox small { font-size: .65rem; color: rgba(255,255,255,.5); font-weight: 600; text-transform: uppercase; }
+.tsep { color: #FFD100; font-size: 1.4rem; font-weight: 900; margin-bottom: 6px; }
+.timer-code { margin-left: auto; background: rgba(255,209,0,.15); border: 1.5px dashed rgba(255,209,0,.5); color: #FFD100; padding: 8px 18px; border-radius: 10px; font-size: .88rem; font-weight: 700; white-space: nowrap; }
+.timer-code strong { letter-spacing: .1em; }
+@media(max-width:600px){ .promo-timer-strip { justify-content: center; } .timer-code { margin: 0; } }
+</style>
+
+<script>
+(function(){
+  function updatePromoTimer(){
+    var now = new Date(), end = new Date();
+    end.setHours(23,59,59,0);
+    var diff = Math.max(0, end - now);
+    var h = Math.floor(diff/3600000), m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
+    var ph=document.getElementById('ptHour'), pm=document.getElementById('ptMin'), ps=document.getElementById('ptSec');
+    if(ph) ph.textContent=String(h).padStart(2,'0');
+    if(pm) pm.textContent=String(m).padStart(2,'0');
+    if(ps) ps.textContent=String(s).padStart(2,'0');
+  }
+  updatePromoTimer(); setInterval(updatePromoTimer,1000);
+})();
+</script>
+
+<!-- MENU SECTION -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <p class="section-label">✨ <span data-vi="Thực đơn" data-en="Our Menu">Thực đơn</span></p>
+    <h2 data-vi="Món Ăn <span class='highlight'>Nổi Bật</span>" data-en="<span class='highlight'>Featured</span> Dishes">Món Ăn <span class="highlight">Nổi Bật</span></h2>
+    <p class="section-sub" data-vi="Tất cả được chế biến tươi ngon mỗi ngày" data-en="All freshly prepared every day">Tất cả được chế biến tươi ngon mỗi ngày</p>
+  </div>
+
+  <!-- Category Tabs -->
+  <div class="cat-tabs">
+    <button class="cat-tab active" onclick="filterMenu('all', this)" data-vi="Tất Cả" data-en="All">Tất Cả</button>
+    <button class="cat-tab" onclick="filterMenu('burger', this)" data-vi="🍔 Burger" data-en="🍔 Burger">🍔 Burger</button>
+    <button class="cat-tab" onclick="filterMenu('chicken', this)" data-vi="🍗 Gà Rán" data-en="🍗 Fried Chicken">🍗 Gà Rán</button>
+    <button class="cat-tab" onclick="filterMenu('sides', this)" data-vi="🍟 Phụ Kiện" data-en="🍟 Sides">🍟 Phụ Kiện</button>
+    <button class="cat-tab" onclick="filterMenu('drinks', this)" data-vi="🥤 Đồ Uống" data-en="🥤 Drinks">🥤 Đồ Uống</button>
+  </div>
+
+  <!-- Menu Grid -->
+  <div class="menu-grid" id="menuGrid">
+    <!-- Burger items -->
+    <div class="menu-card" data-cat="burger">
+      <div class="card-badge" data-vi="Bán Chạy" data-en="Best Seller">Bán Chạy</div>
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&h=200&fit=crop&crop=center" alt="Bee Burger Classic"/></div>
+      <div class="card-body">
+        <h3>Bee Burger Classic</h3>
+        <p data-vi="Thịt bò 100%, phô mai Mỹ, rau tươi & sốt đặc biệt" data-en="100% beef, American cheese, fresh greens & special sauce">Thịt bò 100%, phô mai Mỹ, rau tươi & sốt đặc biệt</p>
+        <div class="card-footer">
+          <div class="price">49.000đ</div>
+          <button class="add-btn" onclick="addToCart('Bee Burger Classic', 49000)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="burger">
+      <div class="card-badge spicy" data-vi="Cay" data-en="Spicy">Cay</div>
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=300&h=200&fit=crop&crop=center" alt="Bee Burger Spicy"/></div>
+      <div class="card-body">
+        <h3>Bee Burger Spicy</h3>
+        <p data-vi="Vị cay đặc trưng, hành caramel, jalapeño tươi" data-en="Signature spicy flavor, caramel onions, fresh jalapeño">Vị cay đặc trưng, hành caramel, jalapeño tươi</p>
+        <div class="card-footer">
+          <div class="price">55.000đ</div>
+          <button class="add-btn" onclick="addToCart('Bee Burger Spicy', 55000)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="burger">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=300&h=200&fit=crop&crop=center" alt="Bee Double Stack"/></div>
+      <div class="card-body">
+        <h3>Bee Double Stack</h3>
+        <p data-vi="2 lớp thịt bò, 2 lớp phô mai – no căng bụng!" data-en="2 beef patties, 2 cheese layers – super filling!">2 lớp thịt bò, 2 lớp phô mai – no căng bụng!</p>
+        <div class="card-footer">
+          <div class="price">75.000đ</div>
+          <button class="add-btn" onclick="addToCart('Bee Double Stack', 75000)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="chicken">
+      <div class="card-badge" data-vi="Mới" data-en="New">Mới</div>
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=300&h=200&fit=crop&crop=center" alt="Gà Rán Giòn Bee"/></div>
+      <div class="card-body">
+        <h3 data-vi="Gà Rán Giòn Bee" data-en="Bee Crispy Chicken">Gà Rán Giòn Bee</h3>
+        <p data-vi="Vỏ giòn rụm, thịt mềm ngọt, ướp gia vị 24 giờ" data-en="Crispy skin, tender meat, marinated 24 hours">Vỏ giòn rụm, thịt mềm ngọt, ướp gia vị 24 giờ</p>
+        <div class="card-footer">
+          <div class="price">45.000đ</div>
+          <button class="add-btn" onclick="addToCart('Gà Rán Giòn Bee', 45000)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="chicken">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=300&h=200&fit=crop&crop=center" alt="Gà Cay Mật Ong"/></div>
+      <div class="card-body">
+        <h3 data-vi="Gà Cay Mật Ong" data-en="Honey Spicy Chicken">Gà Cay Mật Ong</h3>
+        <p data-vi="Kết hợp vị cay và ngọt mật ong tự nhiên" data-en="A perfect blend of spicy and natural honey sweetness">Kết hợp vị cay và ngọt mật ong tự nhiên</p>
+        <div class="card-footer">
+          <div class="price">52.000đ</div>
+          <button class="add-btn" onclick="addToCart('Gà Cay Mật Ong', 52000)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="chicken">
+      <div class="card-badge" data-vi="Hot" data-en="Hot">Hot</div>
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=300&h=200&fit=crop&crop=center" alt="Cơm Gà Nướng"/></div>
+      <div class="card-body">
+        <h3 data-vi="Cơm Gà Nướng" data-en="Grilled Chicken Rice">Cơm Gà Nướng</h3>
+        <p data-vi="Gà nướng mềm mọng kèm cơm trắng và dưa chua" data-en="Juicy grilled chicken with steamed rice and pickles">Gà nướng mềm mọng kèm cơm trắng và dưa chua</p>
+        <div class="card-footer">
+          <div class="price">65.000đ</div>
+          <button class="add-btn" onclick="addToCart('Cơm Gà Nướng', 65000)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="sides">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=300&h=200&fit=crop&crop=center" alt="Khoai Tây Chiên"/></div>
+      <div class="card-body">
+        <h3 data-vi="Khoai Tây Chiên" data-en="French Fries">Khoai Tây Chiên</h3>
+        <p data-vi="Giòn tan, muối biển, có thể thêm phô mai" data-en="Crispy, sea salt, optional cheese topping">Giòn tan, muối biển, có thể thêm phô mai</p>
+        <div class="card-footer">
+          <div class="price">25.000đ</div>
+          <button class="add-btn" onclick="addToCart('Khoai Tây Chiên', 25000)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="sides">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1639024471283-03518883512d?w=300&h=200&fit=crop&crop=center" alt="Hành Tây Chiên"/></div>
+      <div class="card-body">
+        <h3 data-vi="Hành Tây Chiên" data-en="Onion Rings">Hành Tây Chiên</h3>
+        <p data-vi="Giòn bên ngoài, ngọt bên trong, sốt BBQ" data-en="Crispy outside, sweet inside, BBQ sauce">Giòn bên ngoài, ngọt bên trong, sốt BBQ</p>
+        <div class="card-footer">
+          <div class="price">28.000đ</div>
+          <button class="add-btn" onclick="addToCart('Hành Tây Chiên', 28000)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="sides">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=200&fit=crop&crop=center" alt="Salad Tươi"/></div>
+      <div class="card-body">
+        <h3 data-vi="Salad Tươi BeeFood" data-en="BeeFood Fresh Salad">Salad Tươi BeeFood</h3>
+        <p data-vi="Rau củ tươi, sốt Caesar nhẹ nhàng, lành mạnh" data-en="Fresh vegetables, light Caesar dressing, healthy">Rau củ tươi, sốt Caesar nhẹ nhàng, lành mạnh</p>
+        <div class="card-footer">
+          <div class="price">35.000đ</div>
+          <button class="add-btn" onclick="addToCart('Salad Tươi BeeFood', 35000)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="drinks">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1625938144755-652e08e359b7?w=300&h=200&fit=crop&crop=center" alt="Nước Ngọt"/></div>
+      <div class="card-body">
+        <h3 data-vi="Pepsi / 7UP" data-en="Pepsi / 7UP">Pepsi / 7UP</h3>
+        <p data-vi="Nước ngọt có gas size M, giải khát tức thì" data-en="Carbonated soft drink size M, instantly refreshing">Nước ngọt có gas size M, giải khát tức thì</p>
+        <div class="card-footer">
+          <div class="price">18.000đ</div>
+          <button class="add-btn" onclick="addToCart('Pepsi / 7UP', 18000)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="drinks">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=200&fit=crop&crop=center" alt="Kem Twist"/></div>
+      <div class="card-body">
+        <h3 data-vi="Kem Twist BeeFood" data-en="BeeFood Twist Ice Cream">Kem Twist BeeFood</h3>
+        <p data-vi="Béo ngậy, mát lạnh, vani & socola cuộn" data-en="Rich, cool, vanilla & chocolate swirl">Béo ngậy, mát lạnh, vani & socola cuộn</p>
+        <div class="card-footer">
+          <div class="price">15.000đ</div>
+          <button class="add-btn" onclick="addToCart('Kem Twist BeeFood', 15000)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="drinks">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300&h=200&fit=crop&crop=center" alt="Trà Sữa"/></div>
+      <div class="card-body">
+        <h3 data-vi="Trà Sữa Bee" data-en="Bee Milk Tea">Trà Sữa Bee</h3>
+        <p data-vi="Trà sữa trân châu thơm ngon, đậm vị" data-en="Fragrant pearl milk tea, rich flavor">Trà sữa trân châu thơm ngon, đậm vị</p>
+        <div class="card-footer">
+          <div class="price">35.000đ</div>
+          <button class="add-btn" onclick="addToCart('Trà Sữa Bee', 35000)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMBO SECTION -->
+<section class="combo-section" id="promos">
+  <div class="section-header light">
+    <p class="section-label">💰 <span data-vi="Tiết kiệm hơn" data-en="Save More">Tiết kiệm hơn</span></p>
+    <h2 data-vi="Combo <span class='highlight-light'>Siêu Tiết Kiệm</span>" data-en="<span class='highlight-light'>Super Value</span> Combos">Combo <span class="highlight-light">Siêu Tiết Kiệm</span></h2>
+    <p class="section-sub" data-vi="Ăn no căng bụng – Giá hợp lý!" data-en="Eat to your heart's content – Great price!">Ăn no căng bụng – Giá hợp lý!</p>
+  </div>
+  <div class="combo-grid">
+    <div class="combo-card">
+      <div class="combo-label">Combo 1</div>
+      <div class="combo-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&h=140&fit=crop" alt="Combo 1" style="width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:12px;"/></div>
+      <h3 data-vi="Bee Combo Cơ Bản" data-en="Bee Basic Combo">Bee Combo Cơ Bản</h3>
+      <ul>
+        <li data-vi="1 Bee Burger Classic" data-en="1 Bee Burger Classic">1 Bee Burger Classic</li>
+        <li data-vi="1 Khoai Tây Vừa" data-en="1 Medium Fries">1 Khoai Tây Vừa</li>
+        <li data-vi="1 Nước Ngọt" data-en="1 Soft Drink">1 Nước Ngọt</li>
+      </ul>
+      <div class="combo-price">
+        <span class="old-price">94.000đ</span>
+        <span class="new-price">79.000đ</span>
+      </div>
+      <button class="combo-btn" onclick="addToCart('Bee Combo Cơ Bản', 79000)" data-vi="Thêm Vào Giỏ" data-en="Add to Cart">Thêm Vào Giỏ</button>
+    </div>
+
+    <div class="combo-card featured">
+      <div class="combo-star" data-vi="⭐ Phổ Biến Nhất" data-en="⭐ Most Popular">⭐ Phổ Biến Nhất</div>
+      <div class="combo-label">Combo 2</div>
+      <div class="combo-img"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=200&h=140&fit=crop" alt="Combo 2" style="width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:12px;"/></div>
+      <h3 data-vi="Bee Combo Gia Đình" data-en="Bee Family Combo">Bee Combo Gia Đình</h3>
+      <ul>
+        <li data-vi="2 Burger tuỳ chọn" data-en="2 Burgers of choice">2 Burger tuỳ chọn</li>
+        <li data-vi="4 Miếng Gà Rán" data-en="4 Fried Chicken pieces">4 Miếng Gà Rán</li>
+        <li data-vi="2 Khoai Tây Lớn" data-en="2 Large Fries">2 Khoai Tây Lớn</li>
+        <li data-vi="2 Nước Ngọt" data-en="2 Soft Drinks">2 Nước Ngọt</li>
+      </ul>
+      <div class="combo-price">
+        <span class="old-price">280.000đ</span>
+        <span class="new-price">219.000đ</span>
+      </div>
+      <button class="combo-btn" onclick="addToCart('Bee Combo Gia Đình', 219000)" data-vi="Thêm Vào Giỏ" data-en="Add to Cart">Thêm Vào Giỏ</button>
+    </div>
+
+    <div class="combo-card">
+      <div class="combo-label">Combo 3</div>
+      <div class="combo-img"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&h=140&fit=crop" alt="Combo 3" style="width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:12px;"/></div>
+      <h3 data-vi="Combo Sinh Nhật" data-en="Birthday Combo">Combo Sinh Nhật</h3>
+      <ul>
+        <li data-vi="6 Miếng Gà Rán" data-en="6 Fried Chicken pieces">6 Miếng Gà Rán</li>
+        <li data-vi="1 Bánh Kem Nhỏ" data-en="1 Small Birthday Cake">1 Bánh Kem Nhỏ</li>
+        <li data-vi="3 Nước Ngọt" data-en="3 Soft Drinks">3 Nước Ngọt</li>
+        <li data-vi="3 Kem Twist" data-en="3 Twist Ice Creams">3 Kem Twist</li>
+      </ul>
+      <div class="combo-price">
+        <span class="old-price">350.000đ</span>
+        <span class="new-price">269.000đ</span>
+      </div>
+      <button class="combo-btn" onclick="addToCart('Combo Sinh Nhật', 269000)" data-vi="Thêm Vào Giỏ" data-en="Add to Cart">Thêm Vào Giỏ</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+  <div class="about-img">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&h=500&fit=crop&crop=center" alt="BeeFood Restaurant" style="width:380px;height:380px;object-fit:cover;border-radius:50%;box-shadow:0 20px 60px rgba(0,0,0,0.2);"/>
+  </div>
+  <div class="about-content">
+    <p class="section-label">🌟 <span data-vi="Về chúng tôi" data-en="About Us">Về chúng tôi</span></p>
+    <h2 data-vi="Câu Chuyện Của <span class='highlight'>BeeFood</span>" data-en="The Story of <span class='highlight'>BeeFood</span>">Câu Chuyện Của <span class="highlight">BeeFood</span></h2>
+    <p data-vi="BeeFood ra đời năm 2015 với sứ mệnh mang những bữa ăn nhanh ngon nhất đến tay người Việt. Như chú ong chăm chỉ, chúng tôi không ngừng cải thiện từng hương vị, từng dịch vụ để mang lại trải nghiệm tốt nhất." data-en="BeeFood was founded in 2015 with the mission to bring the best fast food to Vietnamese people. Like a hardworking bee, we continuously improve every flavor and service to deliver the best experience.">BeeFood ra đời năm 2015 với sứ mệnh mang những bữa ăn nhanh ngon nhất đến tay người Việt. Như chú ong chăm chỉ, chúng tôi không ngừng cải thiện từng hương vị, từng dịch vụ để mang lại trải nghiệm tốt nhất.</p>
+    <div class="about-features">
+      <div class="feat"><i class="fas fa-leaf"></i> <span data-vi="Nguyên liệu tươi sạch mỗi ngày" data-en="Fresh ingredients every day">Nguyên liệu tươi sạch mỗi ngày</span></div>
+      <div class="feat"><i class="fas fa-clock"></i> <span data-vi="Phục vụ 6:00 – 23:00 hàng ngày" data-en="Open 6:00 AM – 11:00 PM daily">Phục vụ 6:00 – 23:00 hàng ngày</span></div>
+      <div class="feat"><i class="fas fa-motorcycle"></i> <span data-vi="Giao hàng trong 30 phút" data-en="Delivery within 30 minutes">Giao hàng trong 30 phút</span></div>
+      <div class="feat"><i class="fas fa-heart"></i> <span data-vi="Hơn 1 triệu khách hàng tin yêu" data-en="Over 1 million loyal customers">Hơn 1 triệu khách hàng tin yêu</span></div>
+    </div>
+    <button class="btn-primary" onclick="openAboutModal()" data-vi="Tìm Hiểu Thêm" data-en="Learn More">Tìm Hiểu Thêm <i class="fas fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- ABOUT MODAL -->
+<div class="about-modal-overlay" id="aboutOverlay" onclick="closeAboutModal()"></div>
+<div class="about-modal" id="aboutModal">
+  <button class="about-modal-close" onclick="closeAboutModal()"><i class="fas fa-times"></i></button>
+  <div class="about-modal-scroll">
+
+    <!-- Hero banner -->
+    <div class="abm-hero">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&h=360&fit=crop&crop=center" alt="BeeFood Restaurant"/>
+      <div class="abm-hero-overlay">
+        <div class="abm-hero-bee">🐝</div>
+        <h2>Câu Chuyện BeeFood</h2>
+        <p>Từ 1 cửa hàng nhỏ đến 50+ chi nhánh toàn quốc</p>
+      </div>
+    </div>
+
+    <div class="abm-body">
+      <!-- Timeline -->
+      <div class="abm-section">
+        <h3 class="abm-section-title"><i class="fas fa-history"></i> Hành Trình Phát Triển</h3>
+        <div class="abm-timeline">
+          <div class="abm-tl-item">
+            <div class="abm-tl-year">2015</div>
+            <div class="abm-tl-dot"></div>
+            <div class="abm-tl-content">
+              <strong>Khai sinh BeeFood</strong>
+              <p>Cửa hàng đầu tiên tại 180 Cao Lỗ, TP.HCM với thực đơn 5 món burger đơn giản.</p>
+            </div>
+          </div>
+          <div class="abm-tl-item">
+            <div class="abm-tl-year">2017</div>
+            <div class="abm-tl-dot"></div>
+            <div class="abm-tl-content">
+              <strong>Mở rộng ra 10 chi nhánh</strong>
+              <p>Chinh phục thực khách miền Nam, ra mắt dịch vụ giao hàng tận nơi trong 30 phút.</p>
+            </div>
+          </div>
+          <div class="abm-tl-item">
+            <div class="abm-tl-year">2020</div>
+            <div class="abm-tl-dot"></div>
+            <div class="abm-tl-content">
+              <strong>Vượt mốc 1 triệu khách hàng</strong>
+              <p>Ra mắt app đặt hàng, thêm thực đơn gà & combo gia đình được yêu thích nhất.</p>
+            </div>
+          </div>
+          <div class="abm-tl-item">
+            <div class="abm-tl-year">2025</div>
+            <div class="abm-tl-dot active"></div>
+            <div class="abm-tl-content">
+              <strong>50+ chi nhánh toàn quốc 🎉</strong>
+              <p>BeeFood có mặt tại 15 tỉnh thành, đạt giải "Thương hiệu Fast Food được yêu thích 2025".</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Values -->
+      <div class="abm-section">
+        <h3 class="abm-section-title"><i class="fas fa-star"></i> Giá Trị Cốt Lõi</h3>
+        <div class="abm-values">
+          <div class="abm-value-card">
+            <div class="abm-value-icon" style="background:#fff5f0">🌿</div>
+            <h4>Tươi Sạch</h4>
+            <p>Nguyên liệu được nhập hàng ngày từ các nhà cung cấp đạt chuẩn VSATTP.</p>
+          </div>
+          <div class="abm-value-card">
+            <div class="abm-value-icon" style="background:#fffbea">⚡</div>
+            <h4>Nhanh Chóng</h4>
+            <p>Cam kết giao hàng trong 30 phút hoặc hoàn tiền 100% phí giao hàng.</p>
+          </div>
+          <div class="abm-value-card">
+            <div class="abm-value-icon" style="background:#f0f8ff">❤️</div>
+            <h4>Tận Tâm</h4>
+            <p>Đội ngũ hơn 500 nhân viên luôn phục vụ bằng nụ cười và sự nhiệt huyết.</p>
+          </div>
+          <div class="abm-value-card">
+            <div class="abm-value-icon" style="background:#f5fff0">🏆</div>
+            <h4>Chất Lượng</h4>
+            <p>Mỗi sản phẩm đều trải qua kiểm định chất lượng nghiêm ngặt trước khi phục vụ.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="abm-stats-banner">
+        <div class="abm-stat">
+          <strong>50+</strong><span>Chi nhánh</span>
+        </div>
+        <div class="abm-stat-sep"></div>
+        <div class="abm-stat">
+          <strong>1M+</strong><span>Khách hàng</span>
+        </div>
+        <div class="abm-stat-sep"></div>
+        <div class="abm-stat">
+          <strong>500+</strong><span>Nhân viên</span>
+        </div>
+        <div class="abm-stat-sep"></div>
+        <div class="abm-stat">
+          <strong>4.9⭐</strong><span>Đánh giá</span>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="abm-cta">
+        <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'}); closeAboutModal()">
+          🍔 Xem Thực Đơn Ngay <i class="fas fa-arrow-right"></i>
+        </button>
+        <button class="abm-secondary-btn" onclick="closeAboutModal(); openPartyModal()">
+          🎂 Đặt Tiệc Sinh Nhật
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ── ABOUT MODAL ── */
+.about-modal-overlay { display:none; position:fixed; inset:0; background:rgba(10,10,30,.6); backdrop-filter:blur(5px); z-index:10000; }
+.about-modal-overlay.open { display:block; }
+.about-modal {
+  display:none; position:fixed;
+  top:50%; left:50%; transform:translate(-50%,-60%);
+  z-index:10001; width:96%; max-width:760px;
+  max-height:90vh; overflow:hidden;
+  background:#fff; border-radius:28px;
+  box-shadow:0 28px 80px rgba(0,0,0,.25);
+  transition:opacity .3s, transform .3s; opacity:0;
+}
+.about-modal.open { display:flex; flex-direction:column; opacity:1; transform:translate(-50%,-50%); }
+.about-modal-scroll { overflow-y:auto; flex:1; scrollbar-width:thin; }
+.about-modal-close {
+  position:absolute; top:14px; right:14px; z-index:10;
+  background:rgba(255,255,255,.9); border:none; width:36px; height:36px;
+  border-radius:50%; cursor:pointer; font-size:1rem; color:#555;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.15); transition:background .2s;
+}
+.about-modal-close:hover { background:#e8001d; color:#fff; }
+
+/* Hero */
+.abm-hero { position:relative; height:200px; overflow:hidden; }
+.abm-hero img { width:100%; height:100%; object-fit:cover; filter:brightness(.55); }
+.abm-hero-overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+.abm-hero-bee { font-size:2.8rem; }
+.abm-hero-overlay h2 { color:#fff; font-size:1.7rem; font-weight:900; text-shadow:0 2px 12px rgba(0,0,0,.4); }
+.abm-hero-overlay p { color:rgba(255,255,255,.8); font-size:.9rem; font-weight:600; }
+
+/* Body */
+.abm-body { padding:28px 32px 32px; display:flex; flex-direction:column; gap:28px; }
+.abm-section-title { font-size:1.05rem; font-weight:900; color:#1a1a2e; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+.abm-section-title i { color:#e8001d; }
+
+/* Timeline */
+.abm-timeline { display:flex; flex-direction:column; gap:0; }
+.abm-tl-item { display:grid; grid-template-columns:52px 24px 1fr; gap:0 14px; align-items:start; }
+.abm-tl-year { font-size:.8rem; font-weight:900; color:#e8001d; padding-top:3px; text-align:right; }
+.abm-tl-dot {
+  width:14px; height:14px; border-radius:50%;
+  background:#e0e0e0; border:3px solid #fff;
+  box-shadow:0 0 0 2px #e0e0e0;
+  margin-top:4px; justify-self:center;
+  position:relative;
+}
+.abm-tl-dot.active { background:#e8001d; box-shadow:0 0 0 3px rgba(232,0,29,.25); }
+.abm-tl-item:not(:last-child) .abm-tl-dot::after {
+  content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+  width:2px; background:#e8e8e8; height:calc(100% + 22px);
+}
+.abm-tl-content { padding-bottom:20px; }
+.abm-tl-content strong { display:block; font-size:.92rem; font-weight:800; color:#1a1a2e; margin-bottom:3px; }
+.abm-tl-content p { font-size:.82rem; color:#777; line-height:1.5; }
+
+/* Values */
+.abm-values { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media(max-width:500px){ .abm-values { grid-template-columns:1fr; } }
+.abm-value-card { border-radius:16px; border:1.5px solid #f0f0f0; padding:16px; display:flex; flex-direction:column; gap:8px; }
+.abm-value-icon { width:42px; height:42px; border-radius:12px; font-size:1.4rem; display:flex; align-items:center; justify-content:center; }
+.abm-value-card h4 { font-size:.92rem; font-weight:800; color:#1a1a2e; }
+.abm-value-card p { font-size:.8rem; color:#888; line-height:1.5; }
+
+/* Stats banner */
+.abm-stats-banner {
+  background:linear-gradient(135deg,#e8001d,#ff4444);
+  border-radius:18px; padding:20px 28px;
+  display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap:16px;
+}
+.abm-stat { text-align:center; }
+.abm-stat strong { display:block; font-size:1.6rem; font-weight:900; color:#fff; }
+.abm-stat span { font-size:.8rem; color:rgba(255,255,255,.75); font-weight:600; }
+.abm-stat-sep { width:1px; height:40px; background:rgba(255,255,255,.25); }
+
+/* CTA */
+.abm-cta { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+.abm-secondary-btn {
+  padding:12px 26px; border-radius:30px;
+  border:2px solid #e8001d; background:#fff; color:#e8001d;
+  font-weight:800; font-size:.92rem; cursor:pointer;
+  transition:background .2s, color .2s;
+}
+.abm-secondary-btn:hover { background:#e8001d; color:#fff; }
+
+@media(max-width:500px){ .abm-body { padding:20px 18px 24px; } }
+</style>
+
+<script>
+function openAboutModal(){
+  document.getElementById('aboutOverlay').classList.add('open');
+  document.getElementById('aboutModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeAboutModal(){
+  document.getElementById('aboutOverlay').classList.remove('open');
+  document.getElementById('aboutModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+</script>
+<section class="services-section" id="services">
+  <div class="section-header">
+    <p class="section-label">⚙️ <span data-vi="Dịch Vụ" data-en="Services">Dịch Vụ</span></p>
+    <h2 data-vi="Dịch Vụ <span class='highlight'>Của Chúng Tôi</span>" data-en="Our <span class='highlight'>Services</span>">Dịch Vụ <span class="highlight">Của Chúng Tôi</span></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-img-wrap">
+        <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?w=600&h=380&fit=crop" alt="Giao Hàng Tận Nơi" class="service-img"/>
+        <div class="service-badge"><i class="fas fa-bolt"></i> 30 phút</div>
+      </div>
+      <div class="service-body">
+        <div class="service-icon-sm"><i class="fas fa-motorcycle"></i></div>
+        <h3 data-vi="Giao Hàng Tận Nơi" data-en="Home Delivery">Giao Hàng Tận Nơi</h3>
+        <p data-vi="Giao hàng nhanh trong 30 phút, phạm vi 10km." data-en="Fast delivery within 30 minutes, up to 10km radius.">Giao hàng nhanh trong 30 phút, phạm vi 10km.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img-wrap">
+        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&h=380&fit=crop" alt="Đặt Tiệc Sinh Nhật" class="service-img"/>
+        <div class="service-badge"><i class="fas fa-star"></i> VIP</div>
+      </div>
+      <div class="service-body">
+        <div class="service-icon-sm"><i class="fas fa-birthday-cake"></i></div>
+        <h3 data-vi="Đặt Tiệc Sinh Nhật" data-en="Birthday Party Booking">Đặt Tiệc Sinh Nhật</h3>
+        <p data-vi="Tổ chức tiệc đặc biệt với menu riêng và trang trí theo yêu cầu." data-en="Special party packages with custom menus and decorations.">Tổ chức tiệc đặc biệt với menu riêng và trang trí theo yêu cầu.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img-wrap">
+        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=380&fit=crop" alt="Đặt Hàng Online" class="service-img"/>
+        <div class="service-badge"><i class="fas fa-clock"></i> 24/7</div>
+      </div>
+      <div class="service-body">
+        <div class="service-icon-sm"><i class="fas fa-mobile-alt"></i></div>
+        <h3 data-vi="Đặt Hàng Online" data-en="Online Ordering">Đặt Hàng Online</h3>
+        <p data-vi="Đặt hàng qua app, website hoặc hotline – tiện lợi mọi lúc." data-en="Order via app, website or hotline – convenient anytime.">Đặt hàng qua app, website hoặc hotline – tiện lợi mọi lúc.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img-wrap">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&h=380&fit=crop" alt="Phục Vụ Văn Phòng" class="service-img"/>
+        <div class="service-badge"><i class="fas fa-users"></i> B2B</div>
+      </div>
+      <div class="service-body">
+        <div class="service-icon-sm"><i class="fas fa-building"></i></div>
+        <h3 data-vi="Phục Vụ Văn Phòng" data-en="Corporate Catering">Phục Vụ Văn Phòng</h3>
+        <p data-vi="Cung cấp bữa ăn cho công ty, sự kiện và hội nghị." data-en="Catering for companies, events and conferences.">Cung cấp bữa ăn cho công ty, sự kiện và hội nghị.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS SECTION -->
+<section class="news-section" id="news">
+  <div class="section-header">
+    <p class="section-label">📰 <span data-vi="Tin Tức" data-en="News">Tin Tức</span></p>
+    <h2 data-vi="Tin Tức <span class='highlight'>Mới Nhất</span>" data-en="<span class='highlight'>Latest</span> News">Tin Tức <span class="highlight">Mới Nhất</span></h2>
+  </div>
+  <div class="news-grid">
+    <div class="news-card" onclick="openNewsModal(0)" style="cursor:pointer">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=220&fit=crop" alt="News 1"/>
+      <div class="news-body">
+        <span class="news-date">15/05/2025</span>
+        <h3 data-vi="BeeFood khai trương chi nhánh mới tại Thủ Đức" data-en="BeeFood opens new branch in Thu Duc">BeeFood khai trương chi nhánh mới tại Thủ Đức</h3>
+        <p data-vi="Chào mừng thêm một cửa hàng mới với không gian rộng rãi, thoáng mát." data-en="Welcome to our newest store with spacious and airy space.">Chào mừng thêm một cửa hàng mới với không gian rộng rãi, thoáng mát.</p>
+        <span class="news-link">Đọc thêm →</span>
+      </div>
+    </div>
+    <div class="news-card" onclick="openNewsModal(1)" style="cursor:pointer">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=220&fit=crop" alt="News 2"/>
+      <div class="news-body">
+        <span class="news-date">01/05/2025</span>
+        <h3 data-vi="Ra mắt menu mùa hè 2025 với 5 món mới" data-en="Launching Summer 2025 menu with 5 new dishes">Ra mắt menu mùa hè 2025 với 5 món mới</h3>
+        <p data-vi="Những hương vị mới lạ, tươi mát cho mùa hè sôi động." data-en="New and refreshing flavors for a vibrant summer.">Những hương vị mới lạ, tươi mát cho mùa hè sôi động.</p>
+        <span class="news-link">Đọc thêm →</span>
+      </div>
+    </div>
+    <div class="news-card" onclick="openNewsModal(2)" style="cursor:pointer">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=220&fit=crop" alt="News 3"/>
+      <div class="news-body">
+        <span class="news-date">20/04/2025</span>
+        <h3 data-vi="BeeFood đạt giải thưởng 'Thương hiệu yêu thích 2025'" data-en="BeeFood wins 'Favorite Brand 2025' award">BeeFood đạt giải thưởng 'Thương hiệu yêu thích 2025'</h3>
+        <p data-vi="Cảm ơn hơn 1 triệu khách hàng đã yêu thương BeeFood suốt năm qua." data-en="Thank you to over 1 million customers who have loved BeeFood all year.">Cảm ơn hơn 1 triệu khách hàng đã yêu thương BeeFood suốt năm qua.</p>
+        <span class="news-link">Đọc thêm →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORES SECTION -->
+<section class="stores-section" id="stores">
+  <div class="section-header light">
+    <p class="section-label">📍 <span data-vi="Cửa Hàng" data-en="Stores">Cửa Hàng</span></p>
+    <h2 data-vi="Tìm <span class='highlight-light'>BeeFood</span> Gần Bạn" data-en="Find <span class='highlight-light'>BeeFood</span> Near You">Tìm <span class="highlight-light">BeeFood</span> Gần Bạn</h2>
+  </div>
+  <div class="stores-grid">
+    <div class="store-card">
+      <div class="store-img"><img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=400&h=200&fit=crop" alt="Store 1"/></div>
+      <div class="store-info">
+        <h3 data-vi="BeeFood Chánh Hưng" data-en="BeeFood Chanh Hung">BeeFood Chánh Hưng</h3>
+        <p><i class="fas fa-map-marker-alt"></i> 180 Cao Lỗ, P. Chánh Hưng, TP.HCM</p>
+        <p><i class="fas fa-clock"></i> <span data-vi="6:00 – 23:00 hàng ngày" data-en="6:00 AM – 11:00 PM daily">6:00 – 23:00 hàng ngày</span></p>
+        <span class="store-badge" data-vi="Trụ Sở Chính" data-en="Headquarters">Trụ Sở Chính</span>
+      </div>
+    </div>
+    <div class="store-card">
+      <div class="store-img"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&h=200&fit=crop" alt="Store 2"/></div>
+      <div class="store-info">
+        <h3 data-vi="BeeFood Quận 1" data-en="BeeFood District 1">BeeFood Quận 1</h3>
+        <p><i class="fas fa-map-marker-alt"></i> 45 Nguyễn Huệ, Q.1, TP.HCM</p>
+        <p><i class="fas fa-clock"></i> <span data-vi="6:00 – 23:00 hàng ngày" data-en="6:00 AM – 11:00 PM daily">6:00 – 23:00 hàng ngày</span></p>
+      </div>
+    </div>
+    <div class="store-card">
+      <div class="store-img"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=400&h=200&fit=crop" alt="Store 3"/></div>
+      <div class="store-info">
+        <h3 data-vi="BeeFood Bình Thạnh" data-en="BeeFood Binh Thanh">BeeFood Bình Thạnh</h3>
+        <p><i class="fas fa-map-marker-alt"></i> 12 Xô Viết Nghệ Tĩnh, Q. Bình Thạnh, TP.HCM</p>
+        <p><i class="fas fa-clock"></i> <span data-vi="6:00 – 23:00 hàng ngày" data-en="6:00 AM – 11:00 PM daily">6:00 – 23:00 hàng ngày</span></p>
+      </div>
+    </div>
+  </div>
+  <!-- MAP EMBED -->
+  <div class="map-container">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.9!2d106.6897!3d10.7334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f4670702e31%3A0x1!2s180+Cao+L%E1%BB%97%2C+Ch%C3%A1nh+H%C6%B0ng%2C+Qu%E1%BA%ADn+8%2C+TP.+H%E1%BB%93+Ch%C3%AD+Minh!5e0!3m2!1svi!2svn!4v1234567890"
+      width="100%" height="350" style="border:0;border-radius:16px;" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="section-header">
+    <p class="section-label">💬 <span data-vi="Đánh giá" data-en="Reviews">Đánh giá</span></p>
+    <h2 data-vi="Khách Hàng <span class='highlight'>Nói Gì?</span>" data-en="What Our <span class='highlight'>Customers Say</span>">Khách Hàng <span class="highlight">Nói Gì?</span></h2>
+    <p class="review-summary"><span class="review-avg">4.9</span> <span class="review-stars-row">★★★★★</span> <span class="review-count">trên 2.400+ đánh giá thực tế</span></p>
+  </div>
+
+  <!-- REVIEW CAROUSEL -->
+  <div class="review-carousel-wrap">
+    <button class="review-nav prev" onclick="reviewSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+    <div class="review-track-outer">
+      <div class="review-track" id="reviewTrack">
+
+        <div class="review-card2">
+          <div class="review-top">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Nguyễn Thị Lan" class="reviewer-photo"/>
+            <div class="reviewer-info">
+              <strong>Nguyễn Thị Lan</strong>
+              <span><i class="fas fa-map-marker-alt"></i> TP.HCM</span>
+              <span class="review-platform"><i class="fab fa-google"></i> Google</span>
+            </div>
+            <div class="review-stars2">★★★★★</div>
+          </div>
+          <p class="review-text">"Burger ngon xuất sắc! Thịt juicy, sốt đặc biệt cực kỳ ăn tiền. Sẽ quay lại thường xuyên!"</p>
+          <div class="review-food-tag">🍔 Bee Burger Classic</div>
+          <span class="review-time">2 ngày trước</span>
+        </div>
+
+        <div class="review-card2 featured-review2">
+          <div class="review-top">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Trần Văn Minh" class="reviewer-photo"/>
+            <div class="reviewer-info">
+              <strong>Trần Văn Minh</strong>
+              <span><i class="fas fa-map-marker-alt"></i> Hà Nội</span>
+              <span class="review-platform"><i class="fab fa-facebook"></i> Facebook</span>
+            </div>
+            <div class="review-stars2">★★★★★</div>
+          </div>
+          <p class="review-text">"Gà rán giòn nhất mà tôi từng ăn. Combo gia đình cực kỳ xứng đáng, cả nhà đều thích!"</p>
+          <div class="review-food-tag">🍗 Combo Gia Đình</div>
+          <span class="review-time">5 ngày trước</span>
+        </div>
+
+        <div class="review-card2">
+          <div class="review-top">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Lê Thị Hoa" class="reviewer-photo"/>
+            <div class="reviewer-info">
+              <strong>Lê Thị Hoa</strong>
+              <span><i class="fas fa-map-marker-alt"></i> Đà Nẵng</span>
+              <span class="review-platform"><i class="fab fa-google"></i> Google</span>
+            </div>
+            <div class="review-stars2">★★★★★</div>
+          </div>
+          <p class="review-text">"Giao hàng siêu nhanh, đồ ăn vẫn nóng giòn khi đến nơi. Dịch vụ 10/10 luôn!"</p>
+          <div class="review-food-tag">🛵 Giao hàng tận nơi</div>
+          <span class="review-time">1 tuần trước</span>
+        </div>
+
+        <div class="review-card2">
+          <div class="review-top">
+            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Phạm Quốc Hùng" class="reviewer-photo"/>
+            <div class="reviewer-info">
+              <strong>Phạm Quốc Hùng</strong>
+              <span><i class="fas fa-map-marker-alt"></i> Bình Dương</span>
+              <span class="review-platform"><i class="fas fa-star"></i> BeeApp</span>
+            </div>
+            <div class="review-stars2">★★★★★</div>
+          </div>
+          <p class="review-text">"Đặt tiệc sinh nhật cho con, BeeFood lo từ A đến Z. Bánh kem đẹp, đồ ăn ngon, nhân viên nhiệt tình. Cả nhà cực kỳ hài lòng!"</p>
+          <div class="review-food-tag">🎂 Gói Tiệc Tiêu Chuẩn</div>
+          <span class="review-time">2 tuần trước</span>
+        </div>
+
+        <div class="review-card2">
+          <div class="review-top">
+            <img src="https://randomuser.me/api/portraits/women/23.jpg" alt="Võ Minh Châu" class="reviewer-photo"/>
+            <div class="reviewer-info">
+              <strong>Võ Minh Châu</strong>
+              <span><i class="fas fa-map-marker-alt"></i> TP.HCM</span>
+              <span class="review-platform"><i class="fab fa-google"></i> Google</span>
+            </div>
+            <div class="review-stars2">★★★★☆</div>
+          </div>
+          <p class="review-text">"Menu đa dạng, giá cả hợp lý. Mình hay đặt cho văn phòng, mọi người đều thích. Chỉ mong thêm vài món chay nữa!"</p>
+          <div class="review-food-tag">🏢 Phục vụ văn phòng</div>
+          <span class="review-time">3 tuần trước</span>
+        </div>
+
+        <div class="review-card2 featured-review2">
+          <div class="review-top">
+            <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Đinh Tuấn Anh" class="reviewer-photo"/>
+            <div class="reviewer-info">
+              <strong>Đinh Tuấn Anh</strong>
+              <span><i class="fas fa-map-marker-alt"></i> Thủ Đức</span>
+              <span class="review-platform"><i class="fab fa-facebook"></i> Facebook</span>
+            </div>
+            <div class="review-stars2">★★★★★</div>
+          </div>
+          <p class="review-text">"Mới thử chi nhánh Thủ Đức, không gian rộng rãi, sạch sẽ. Burger double stack ăn là nghiện luôn. Chắc chắn sẽ quay lại!"</p>
+          <div class="review-food-tag">🍔 Double Stack Burger</div>
+          <span class="review-time">1 tháng trước</span>
+        </div>
+
+      </div>
+    </div>
+    <button class="review-nav next" onclick="reviewSlide(1)"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <div class="review-dots" id="reviewDots"></div>
+
+  <!-- SHIPPER SHOWCASE -->
+  <div class="shipper-section">
+    <p class="shipper-title">🛵 Đội ngũ shipper BeeFood — giao nhanh, phục vụ nhiệt tình</p>
+    <div class="shipper-grid" id="shipperGrid">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+  <div class="section-header light">
+    <p class="section-label">📞 <span data-vi="Liên hệ" data-en="Contact">Liên hệ</span></p>
+    <h2 data-vi="Liên Hệ <span class='highlight-light'>Với Chúng Tôi</span>" data-en="Get In <span class='highlight-light'>Touch</span>">Liên Hệ <span class="highlight-light">Với Chúng Tôi</span></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="info-item"><i class="fas fa-user"></i><div><strong data-vi="Họ và Tên" data-en="Full Name">Họ và Tên</strong><p>Nguyễn Thiện Nhân</p></div></div>
+      <div class="info-item"><i class="fas fa-id-card"></i><div><strong data-vi="MSSV" data-en="Student ID">MSSV</strong><p>DH520301361</p></div></div>
+      <div class="info-item"><i class="fas fa-envelope"></i><div><strong>Email</strong><p>dh52301361@student.stu.edu.vn</p></div></div>
+      <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><strong data-vi="Địa Chỉ" data-en="Address">Địa Chỉ</strong><p>180 Cao Lỗ, P. Chánh Hưng, TP. Hồ Chí Minh</p></div></div>
+      <div class="info-item"><i class="fas fa-clock"></i><div><strong data-vi="Giờ Mở Cửa" data-en="Opening Hours">Giờ Mở Cửa</strong><p data-vi="6:00 – 23:00 (Tất cả các ngày)" data-en="6:00 AM – 11:00 PM (All days)">6:00 – 23:00 (Tất cả các ngày)</p></div></div>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3 data-vi="Gửi Phản Hồi" data-en="Send Feedback">Gửi Phản Hồi</h3>
+      <div class="form-group">
+        <input type="text" id="fname" data-vi-placeholder="Họ và tên" data-en-placeholder="Your name" placeholder="Họ và tên"/>
+      </div>
+      <div class="form-group">
+        <input type="email" id="femail" data-vi-placeholder="Email của bạn" data-en-placeholder="Your email" placeholder="Email của bạn"/>
+      </div>
+      <div class="form-group">
+        <textarea rows="4" id="fmsg" data-vi-placeholder="Nội dung..." data-en-placeholder="Message..." placeholder="Nội dung..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="submitForm()"><span data-vi="Gửi Ngay" data-en="Send Now">Gửi Ngay</span> <i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- RECRUIT SECTION -->
+<section class="recruit-section" id="recruit">
+  <div class="section-header">
+    <p class="section-label">💼 <span data-vi="Tuyển Dụng" data-en="Careers">Tuyển Dụng</span></p>
+    <h2 data-vi="Gia Nhập <span class='highlight'>Đội Ngũ BeeFood</span>" data-en="Join the <span class='highlight'>BeeFood Team</span>">Gia Nhập <span class="highlight">Đội Ngũ BeeFood</span></h2>
+    <p class="section-sub" data-vi="Chúng tôi luôn tìm kiếm những người tài năng và đam mê!" data-en="We are always looking for talented and passionate people!">Chúng tôi luôn tìm kiếm những người tài năng và đam mê!</p>
+  </div>
+  <div class="recruit-grid">
+    <div class="recruit-card" onclick="openApply('Nhân Viên Bếp','Full-time / Part-time · TP.HCM')">
+      <div class="recruit-img-wrap">
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&h=220&fit=crop&crop=center" alt="Nhân Viên Bếp"/>
+        <div class="recruit-img-overlay"></div>
+        <span class="recruit-tag" data-vi="Full-time / Part-time" data-en="Full-time / Part-time">Full-time / Part-time</span>
+      </div>
+      <div class="recruit-info">
+        <div class="recruit-meta"><i class="fas fa-map-marker-alt"></i> TP.HCM</div>
+        <h3 data-vi="Nhân Viên Bếp" data-en="Kitchen Staff">Nhân Viên Bếp</h3>
+        <p data-vi="Chuẩn bị và chế biến món ăn theo tiêu chuẩn BeeFood, đảm bảo chất lượng và vệ sinh an toàn thực phẩm." data-en="Prepare and cook food to BeeFood standards, ensuring quality and food safety.">Chuẩn bị và chế biến món ăn theo tiêu chuẩn BeeFood, đảm bảo chất lượng và vệ sinh an toàn thực phẩm.</p>
+        <button class="recruit-btn" data-vi="Ứng Tuyển Ngay →" data-en="Apply Now →">Ứng Tuyển Ngay →</button>
+      </div>
+    </div>
+    <div class="recruit-card" onclick="openApply('Nhân Viên Giao Hàng','Part-time · Toàn quốc')">
+      <div class="recruit-img-wrap">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=220&fit=crop&crop=faces" alt="Nhân Viên Giao Hàng"/>
+        <div class="recruit-img-overlay"></div>
+        <span class="recruit-tag" data-vi="Part-time" data-en="Part-time">Part-time</span>
+      </div>
+      <div class="recruit-info">
+        <div class="recruit-meta"><i class="fas fa-map-marker-alt"></i> Toàn quốc</div>
+        <h3 data-vi="Nhân Viên Giao Hàng" data-en="Delivery Staff">Nhân Viên Giao Hàng</h3>
+        <p data-vi="Giao hàng nhanh chóng, thân thiện và đúng hẹn. Có xe máy và điện thoại thông minh là đủ điều kiện." data-en="Fast, friendly, and on-time delivery. Own motorbike and smartphone required.">Giao hàng nhanh chóng, thân thiện và đúng hẹn. Có xe máy và điện thoại thông minh là đủ điều kiện.</p>
+        <button class="recruit-btn" data-vi="Ứng Tuyển Ngay →" data-en="Apply Now →">Ứng Tuyển Ngay →</button>
+      </div>
+    </div>
+    <div class="recruit-card" onclick="openApply('Nhân Viên Marketing','Full-time · TP.HCM')">
+      <div class="recruit-img-wrap">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=220&fit=crop&crop=center" alt="Nhân Viên Marketing"/>
+        <div class="recruit-img-overlay"></div>
+        <span class="recruit-tag" data-vi="Full-time" data-en="Full-time">Full-time</span>
+      </div>
+      <div class="recruit-info">
+        <div class="recruit-meta"><i class="fas fa-map-marker-alt"></i> TP.HCM</div>
+        <h3 data-vi="Nhân Viên Marketing" data-en="Marketing Staff">Nhân Viên Marketing</h3>
+        <p data-vi="Lên kế hoạch và triển khai chiến dịch marketing đa kênh, quản lý mạng xã hội và nội dung thương hiệu." data-en="Plan and execute multi-channel marketing campaigns, manage social media and brand content.">Lên kế hoạch và triển khai chiến dịch marketing đa kênh, quản lý mạng xã hội và nội dung thương hiệu.</p>
+        <button class="recruit-btn" data-vi="Ứng Tuyển Ngay →" data-en="Apply Now →">Ứng Tuyển Ngay →</button>
+      </div>
+    </div>
+    <div class="recruit-card" onclick="openApply('Quản Lý Cửa Hàng','Full-time · Toàn quốc')">
+      <div class="recruit-img-wrap">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=220&fit=crop&crop=center" alt="Quản Lý Cửa Hàng"/>
+        <div class="recruit-img-overlay"></div>
+        <span class="recruit-tag" data-vi="Full-time" data-en="Full-time">Full-time</span>
+      </div>
+      <div class="recruit-info">
+        <div class="recruit-meta"><i class="fas fa-map-marker-alt"></i> Toàn quốc</div>
+        <h3 data-vi="Quản Lý Cửa Hàng" data-en="Store Manager">Quản Lý Cửa Hàng</h3>
+        <p data-vi="Điều hành hoạt động cửa hàng, quản lý nhân sự và đảm bảo trải nghiệm khách hàng xuất sắc." data-en="Oversee store operations, manage staff and ensure outstanding customer experience.">Điều hành hoạt động cửa hàng, quản lý nhân sự và đảm bảo trải nghiệm khách hàng xuất sắc.</p>
+        <button class="recruit-btn" data-vi="Ứng Tuyển Ngay →" data-en="Apply Now →">Ứng Tuyển Ngay →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY MODAL -->
+<div class="apply-overlay" id="applyOverlay" onclick="closeApply()"></div>
+<div class="apply-modal" id="applyModal">
+  <div class="apply-modal-inner">
+    <button class="apply-close" onclick="closeApply()"><i class="fas fa-times"></i></button>
+    <div class="apply-header">
+      <div class="apply-bee-logo">🐝</div>
+      <div>
+        <p class="apply-label">Ứng tuyển vị trí</p>
+        <h3 class="apply-job-title" id="applyJobTitle">Nhân Viên Bếp</h3>
+        <span class="apply-job-meta" id="applyJobMeta">Full-time · TP.HCM</span>
+      </div>
+    </div>
+    <div class="apply-divider"></div>
+    <div class="apply-body">
+      <div class="apply-row">
+        <div class="apply-field">
+          <label><i class="fas fa-user"></i> Họ và tên <span class="req">*</span></label>
+          <input type="text" id="applyName" placeholder="Nguyễn Văn A"/>
+        </div>
+        <div class="apply-field">
+          <label><i class="fas fa-birthday-cake"></i> Ngày sinh <span class="req">*</span></label>
+          <input type="date" id="applyDob"/>
+        </div>
+      </div>
+      <div class="apply-row">
+        <div class="apply-field">
+          <label><i class="fas fa-phone"></i> Số điện thoại <span class="req">*</span></label>
+          <input type="tel" id="applyPhone" placeholder="0901 234 567"/>
+        </div>
+        <div class="apply-field">
+          <label><i class="fas fa-envelope"></i> Email <span class="req">*</span></label>
+          <input type="email" id="applyEmail" placeholder="email@example.com"/>
+        </div>
+      </div>
+      <div class="apply-row">
+        <div class="apply-field">
+          <label><i class="fas fa-map-marker-alt"></i> Địa chỉ</label>
+          <input type="text" id="applyAddress" placeholder="Quận / Thành phố"/>
+        </div>
+        <div class="apply-field">
+          <label><i class="fas fa-graduation-cap"></i> Trình độ học vấn</label>
+          <select id="applyEdu">
+            <option value="">-- Chọn --</option>
+            <option>Trung học phổ thông</option>
+            <option>Trung cấp / Cao đẳng</option>
+            <option>Đại học</option>
+            <option>Sau đại học</option>
+          </select>
+        </div>
+      </div>
+      <div class="apply-field full">
+        <label><i class="fas fa-briefcase"></i> Kinh nghiệm làm việc</label>
+        <select id="applyExp">
+          <option value="">-- Chọn --</option>
+          <option>Chưa có kinh nghiệm</option>
+          <option>Dưới 1 năm</option>
+          <option>1 – 2 năm</option>
+          <option>2 – 5 năm</option>
+          <option>Trên 5 năm</option>
+        </select>
+      </div>
+      <div class="apply-field full">
+        <label><i class="fas fa-comment-alt"></i> Giới thiệu bản thân</label>
+        <textarea id="applyBio" rows="3" placeholder="Chia sẻ lý do bạn muốn gia nhập BeeFood..."></textarea>
+      </div>
+      <div class="apply-field full">
+        <label><i class="fas fa-paperclip"></i> CV / Hồ sơ đính kèm</label>
+        <div class="apply-upload" onclick="document.getElementById('applyFile').click()">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <span id="applyFileLabel">Kéo thả hoặc click để tải lên · PDF, DOC (tối đa 5MB)</span>
+          <input type="file" id="applyFile" accept=".pdf,.doc,.docx" style="display:none" onchange="updateFileLabel(this)"/>
+        </div>
+      </div>
+    </div>
+    <div class="apply-footer">
+      <button class="apply-cancel-btn" onclick="closeApply()">Huỷ</button>
+      <button class="apply-submit-btn" onclick="submitApply()">
+        <i class="fas fa-paper-plane"></i> Nộp Hồ Sơ
+      </button>
+    </div>
+    <div class="apply-success">
+      <div class="success-icon">🎉</div>
+      <h3>Hồ sơ đã được gửi!</h3>
+      <p>Cảm ơn bạn đã ứng tuyển BeeFood.<br/>Chúng tôi sẽ liên hệ trong vòng 3–5 ngày làm việc. 🐝</p>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ── RECRUIT CARDS ── */
+.recruit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  padding: 0 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.recruit-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: transform 0.28s, box-shadow 0.28s;
+  display: flex;
+  flex-direction: column;
+}
+.recruit-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(232,0,29,0.15); }
+.recruit-img-wrap { position: relative; height: 200px; overflow: hidden; }
+.recruit-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.recruit-card:hover .recruit-img-wrap img { transform: scale(1.06); }
+.recruit-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(20,20,40,0.55) 100%);
+}
+.recruit-tag {
+  position: absolute; top: 14px; left: 14px;
+  background: #FFD100; color: #1a1a2e;
+  font-size: .72rem; font-weight: 800;
+  padding: 4px 12px; border-radius: 20px;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.recruit-info { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.recruit-meta { font-size: .8rem; color: #e8001d; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+.recruit-info h3 { font-size: 1.15rem; font-weight: 800; color: #1a1a2e; margin: 0; }
+.recruit-info p { font-size: .88rem; color: #666; line-height: 1.55; flex: 1; margin: 0; }
+.recruit-btn {
+  margin-top: 12px; align-self: flex-start;
+  background: linear-gradient(135deg, #e8001d, #ff4444);
+  color: #fff; border: none; padding: 10px 22px;
+  border-radius: 30px; font-weight: 700; font-size: .88rem;
+  cursor: pointer; transition: box-shadow 0.2s, transform 0.2s;
+}
+.recruit-btn:hover { box-shadow: 0 6px 18px rgba(232,0,29,0.4); transform: translateX(3px); }
+
+/* ── APPLY MODAL ── */
+.apply-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,10,30,0.55); backdrop-filter: blur(4px);
+  z-index: 10000;
+}
+.apply-overlay.open { display: block; }
+.apply-modal {
+  display: none; position: fixed;
+  top: 50%; left: 50%; transform: translate(-50%, -60%);
+  z-index: 10001; width: 94%; max-width: 680px;
+  max-height: 90vh; overflow-y: auto;
+  background: #fff; border-radius: 24px;
+  box-shadow: 0 24px 72px rgba(0,0,0,0.22);
+  transition: opacity 0.3s, transform 0.3s;
+  opacity: 0;
+  scrollbar-width: thin;
+}
+.apply-modal.open { display: block; opacity: 1; transform: translate(-50%, -50%); }
+.apply-modal-inner { padding: 32px 32px 28px; }
+.apply-close {
+  position: absolute; top: 16px; right: 18px;
+  background: #f2f2f2; border: none; width: 36px; height: 36px;
+  border-radius: 50%; cursor: pointer; font-size: 1rem; color: #555;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.apply-close:hover { background: #e8001d; color: #fff; }
+.apply-header { display: flex; align-items: center; gap: 16px; }
+.apply-bee-logo { font-size: 2.6rem; line-height: 1; }
+.apply-label { font-size: .78rem; color: #999; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin: 0; }
+.apply-job-title { font-size: 1.35rem; font-weight: 900; color: #1a1a2e; margin: 2px 0; }
+.apply-job-meta { font-size: .82rem; color: #e8001d; font-weight: 700; }
+.apply-divider { height: 1px; background: #f0f0f0; margin: 20px 0; }
+.apply-body { display: flex; flex-direction: column; gap: 16px; }
+.apply-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.apply-field { display: flex; flex-direction: column; gap: 6px; }
+.apply-field.full { grid-column: 1/-1; }
+.apply-field label { font-size: .82rem; font-weight: 700; color: #444; display: flex; align-items: center; gap: 6px; }
+.apply-field label i { color: #e8001d; width: 14px; }
+.req { color: #e8001d; }
+.apply-field input,
+.apply-field select,
+.apply-field textarea {
+  border: 1.5px solid #e8e8e8; border-radius: 10px;
+  padding: 10px 14px; font-size: .9rem; font-family: inherit;
+  outline: none; color: #1a1a2e;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #fafafa;
+}
+.apply-field input:focus,
+.apply-field select:focus,
+.apply-field textarea:focus {
+  border-color: #e8001d;
+  box-shadow: 0 0 0 3px rgba(232,0,29,0.1);
+  background: #fff;
+}
+.apply-field textarea { resize: vertical; min-height: 80px; }
+.apply-upload {
+  border: 2px dashed #e0e0e0; border-radius: 12px;
+  padding: 20px; text-align: center; cursor: pointer;
+  color: #999; font-size: .85rem; transition: border-color 0.2s, background 0.2s;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.apply-upload i { font-size: 1.6rem; color: #ccc; }
+.apply-upload:hover { border-color: #e8001d; background: #fff5f5; color: #e8001d; }
+.apply-upload:hover i { color: #e8001d; }
+.apply-footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.apply-cancel-btn {
+  padding: 11px 24px; border-radius: 30px; border: 1.5px solid #ddd;
+  background: #fff; color: #666; font-weight: 700; cursor: pointer;
+  font-size: .9rem; transition: background 0.2s;
+}
+.apply-cancel-btn:hover { background: #f5f5f5; }
+.apply-submit-btn {
+  padding: 11px 28px; border-radius: 30px; border: none;
+  background: linear-gradient(135deg, #e8001d, #ff4444);
+  color: #fff; font-weight: 800; cursor: pointer;
+  font-size: .9rem; display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 16px rgba(232,0,29,0.35);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.apply-submit-btn:hover { box-shadow: 0 8px 24px rgba(232,0,29,0.45); transform: translateY(-2px); }
+
+/* Apply success state */
+.apply-success {
+  text-align: center; padding: 40px 20px;
+  display: none; flex-direction: column; align-items: center; gap: 14px;
+}
+.apply-success.show { display: flex; }
+.apply-success .success-icon { font-size: 4rem; }
+.apply-success h3 { font-size: 1.4rem; font-weight: 900; color: #1a1a2e; }
+.apply-success p { color: #777; font-size: .95rem; }
+
+@media(max-width:600px){
+  .apply-row { grid-template-columns: 1fr; }
+  .apply-modal-inner { padding: 24px 18px 20px; }
+}
+</style>
+
+<script>
+function openApply(job, meta) {
+  document.getElementById('applyJobTitle').textContent = job;
+  document.getElementById('applyJobMeta').textContent = meta;
+  document.getElementById('applyOverlay').classList.add('open');
+  document.getElementById('applyModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // reset success state
+  document.querySelector('.apply-success') && (document.querySelector('.apply-success').classList.remove('show'));
+  document.querySelector('.apply-body') && (document.querySelector('.apply-body').style.display = '');
+  document.querySelector('.apply-footer') && (document.querySelector('.apply-footer').style.display = '');
+}
+function closeApply() {
+  document.getElementById('applyOverlay').classList.remove('open');
+  document.getElementById('applyModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function updateFileLabel(input) {
+  var label = document.getElementById('applyFileLabel');
+  if (input.files && input.files[0]) {
+    label.textContent = '✅ ' + input.files[0].name;
+  }
+}
+function submitApply() {
+  var name = document.getElementById('applyName').value.trim();
+  var phone = document.getElementById('applyPhone').value.trim();
+  var email = document.getElementById('applyEmail').value.trim();
+  if (!name || !phone || !email) {
+    alert('Vui lòng điền đầy đủ Họ tên, Số điện thoại và Email!');
+    return;
+  }
+  document.querySelector('.apply-body').style.display = 'none';
+  document.querySelector('.apply-footer').style.display = 'none';
+  var suc = document.querySelector('.apply-success');
+  if (suc) { suc.classList.add('show'); }
+  setTimeout(closeApply, 3200);
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeApply(); });
+</script>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+      <svg class="logo-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#e8001d"/>
+        <!-- Body -->
+        <ellipse cx="50" cy="60" rx="18" ry="22" fill="#FFD100"/>
+        <!-- Stripes -->
+        <ellipse cx="50" cy="60" rx="18" ry="22" fill="none" stroke="#1a1a2e" stroke-width="3.5"/>
+        <line x1="32" y1="55" x2="68" y2="55" stroke="#1a1a2e" stroke-width="3.5"/>
+        <line x1="33" y1="63" x2="67" y2="63" stroke="#1a1a2e" stroke-width="3.5"/>
+        <!-- Head -->
+        <circle cx="50" cy="36" r="14" fill="#FFD100"/>
+        <circle cx="50" cy="36" r="14" fill="none" stroke="#1a1a2e" stroke-width="2.5"/>
+        <!-- Eyes -->
+        <circle cx="44" cy="33" r="4" fill="white"/>
+        <circle cx="56" cy="33" r="4" fill="white"/>
+        <circle cx="45" cy="34" r="2.2" fill="#1a1a2e"/>
+        <circle cx="57" cy="34" r="2.2" fill="#1a1a2e"/>
+        <!-- Smile -->
+        <path d="M43 41 Q50 47 57 41" stroke="#1a1a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Antennae -->
+        <line x1="44" y1="23" x2="38" y2="14" stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="37" cy="13" r="3" fill="#e8001d"/>
+        <line x1="56" y1="23" x2="62" y2="14" stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="63" cy="13" r="3" fill="#e8001d"/>
+        <!-- Wings -->
+        <ellipse cx="32" cy="48" rx="12" ry="7" fill="rgba(255,255,255,0.7)" stroke="#1a1a2e" stroke-width="1.5" transform="rotate(-20 32 48)"/>
+        <ellipse cx="68" cy="48" rx="12" ry="7" fill="rgba(255,255,255,0.7)" stroke="#1a1a2e" stroke-width="1.5" transform="rotate(20 68 48)"/>
+      </svg>
+      <span class="logo-text">BeeFood</span>
+    </div>
+      <p data-vi="Ngon – Nhanh – Yêu Thương<br/>Mang hương vị hạnh phúc đến mọi nhà." data-en="Delicious – Fast – Lovingly<br/>Bringing flavors of happiness to every home.">Ngon – Nhanh – Yêu Thương<br/>Mang hương vị hạnh phúc đến mọi nhà.</p>
+    </div>
+    <div class="footer-links">
+      <h4 data-vi="Khám Phá" data-en="Explore">Khám Phá</h4>
+      <a href="#menu" data-vi="Thực Đơn" data-en="Menu">Thực Đơn</a>
+      <a href="#combo" data-vi="Khuyến Mãi" data-en="Promotions">Khuyến Mãi</a>
+      <a href="#about" data-vi="Về Chúng Tôi" data-en="About Us">Về Chúng Tôi</a>
+      <a href="#recruit" data-vi="Tuyển Dụng" data-en="Careers">Tuyển Dụng</a>
+    </div>
+    <div class="footer-links">
+      <h4 data-vi="Hỗ Trợ" data-en="Support">Hỗ Trợ</h4>
+      <a href="#" data-vi="Chính Sách Giao Hàng" data-en="Delivery Policy">Chính Sách Giao Hàng</a>
+      <a href="#" data-vi="Điều Khoản Sử Dụng" data-en="Terms of Use">Điều Khoản Sử Dụng</a>
+      <a href="#" data-vi="Chính Sách Bảo Mật" data-en="Privacy Policy">Chính Sách Bảo Mật</a>
+      <a href="#contact" data-vi="Liên Hệ" data-en="Contact">Liên Hệ</a>
+    </div>
+    <div class="footer-app">
+      <h4 data-vi="Tải Ứng Dụng" data-en="Download App">Tải Ứng Dụng</h4>
+      <button class="app-btn"><i class="fab fa-apple"></i> App Store</button>
+      <button class="app-btn"><i class="fab fa-google-play"></i> Google Play</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 BeeFood. <span data-vi="Được tạo với ❤️ tại Việt Nam." data-en="Made with ❤️ in Vietnam.">Được tạo với ❤️ tại Việt Nam.</span></p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 <span data-vi="Giỏ Hàng" data-en="Cart">Giỏ Hàng</span></h3>
+    <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div style="font-size:3rem">🛒</div>
+      <p data-vi="Giỏ hàng trống" data-en="Cart is empty">Giỏ hàng trống</p>
+      <span data-vi="Thêm món yêu thích nào!" data-en="Add your favorite items!">Thêm món yêu thích nào!</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span data-vi="Tổng cộng:" data-en="Total:">Tổng cộng:</span>
+      <strong id="cartTotal">0đ</strong>
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="openPayment()"><span data-vi="Đặt Hàng Ngay" data-en="Order Now">Đặt Hàng Ngay</span> <i class="fas fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="Back to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- PAYMENT MODAL -->
+<div class="payment-overlay" id="paymentOverlay" onclick="closePayment()"></div>
+<div class="payment-modal" id="paymentModal">
+  <div class="payment-header">
+    <div class="payment-header-left">
+      <span class="payment-icon-title">💳</span>
+      <div>
+        <h3 data-vi="Thanh Toán" data-en="Checkout">Thanh Toán</h3>
+        <p class="payment-subtitle" data-vi="Chọn phương thức thanh toán" data-en="Select payment method">Chọn phương thức thanh toán</p>
+      </div>
+    </div>
+    <button class="payment-close" onclick="closePayment()"><i class="fas fa-times"></i></button>
+  </div>
+
+  <!-- Order Summary -->
+  <div class="payment-summary" id="paymentSummary"></div>
+
+  <!-- Delivery Address -->
+  <div class="delivery-address-section" id="deliverySection">
+    <div class="da-header">
+      <span class="da-icon">📍</span>
+      <div>
+        <p class="da-title" id="daTitle">Địa chỉ giao hàng</p>
+        <p class="da-sub" id="daSub">Nhập địa chỉ để tính phí & thời gian giao</p>
+      </div>
+    </div>
+    <div class="da-store-row">
+      <span class="da-store-dot"></span>
+      <span class="da-store-label" id="daStoreLabel">🏪 Cửa hàng: 180 Cao Lỗ, Chánh Hưng, Q.8, TP.HCM</span>
+    </div>
+    <div class="da-input-row">
+      <div class="da-input-wrap" id="daInputWrap">
+        <i class="fas fa-map-marker-alt da-pin"></i>
+        <input type="text" id="customerAddress" 
+          placeholder="VD: 123 Nguyễn Văn Linh, Quận 7, TP.HCM"
+          oninput="onAddressInput()"
+          autocomplete="off"/>
+        <button class="da-locate-btn" onclick="useMyLocation()" title="Dùng vị trí hiện tại">
+          <i class="fas fa-crosshairs"></i>
+        </button>
+      </div>
+      <div class="da-suggestions" id="daSuggestions"></div>
+    </div>
+    <div class="da-result" id="daResult" style="display:none">
+      <div class="da-result-row">
+        <div class="da-result-item">
+          <i class="fas fa-route"></i>
+          <div>
+            <span class="dr-label" id="drLabelDist">Khoảng cách</span>
+            <strong id="drDist">—</strong>
+          </div>
+        </div>
+        <div class="da-result-item">
+          <i class="fas fa-clock"></i>
+          <div>
+            <span class="dr-label" id="drLabelTime">Thời gian giao</span>
+            <strong id="drTime">—</strong>
+          </div>
+        </div>
+        <div class="da-result-item">
+          <i class="fas fa-truck"></i>
+          <div>
+            <span class="dr-label" id="drLabelFee">Phí ship</span>
+            <strong id="drFee">—</strong>
+          </div>
+        </div>
+      </div>
+      <div class="da-route-bar" id="daRouteBar">
+        <div class="da-route-fill" id="daRouteFill"></div>
+      </div>
+    </div>
+    <div class="da-loading" id="daLoading" style="display:none">
+      <div class="da-spinner"></div>
+      <span id="daLoadingText">Đang tính khoảng cách...</span>
+    </div>
+  </div>
+
+  <!-- Payment Methods -->
+  <div class="payment-methods">
+    <p class="payment-methods-label" data-vi="Phương thức thanh toán:" data-en="Payment method:">Phương thức thanh toán:</p>
+    <div class="payment-options">
+
+      <label class="pay-option" for="payCash">
+        <input type="radio" name="payMethod" id="payCash" value="cash" checked onchange="selectPayMethod('cash')"/>
+        <div class="pay-option-card">
+          <div class="pay-logo cash-logo">💵</div>
+          <div class="pay-info">
+            <strong data-vi="Tiền Mặt" data-en="Cash">Tiền Mặt</strong>
+            <span data-vi="Thanh toán khi nhận hàng" data-en="Pay on delivery">Thanh toán khi nhận hàng</span>
+          </div>
+          <div class="pay-check"><i class="fas fa-check-circle"></i></div>
+        </div>
+      </label>
+
+      <label class="pay-option" for="payVisa">
+        <input type="radio" name="payMethod" id="payVisa" value="visa" onchange="selectPayMethod('visa')"/>
+        <div class="pay-option-card">
+          <div class="pay-logo visa-logo">
+            <svg viewBox="0 0 48 16" width="52" height="18"><text x="0" y="14" font-family="Arial" font-size="16" font-weight="900" fill="#1a1f71">VISA</text></svg>
+          </div>
+          <div class="pay-info">
+            <strong>Visa / Mastercard</strong>
+            <span data-vi="Thẻ tín dụng / ghi nợ" data-en="Credit / Debit card">Thẻ tín dụng / ghi nợ</span>
+          </div>
+          <div class="pay-check"><i class="fas fa-check-circle"></i></div>
+        </div>
+      </label>
+
+      <label class="pay-option" for="payPaypal">
+        <input type="radio" name="payMethod" id="payPaypal" value="paypal" onchange="selectPayMethod('paypal')"/>
+        <div class="pay-option-card">
+          <div class="pay-logo paypal-logo">
+            <svg viewBox="0 0 80 24" width="60" height="22"><text x="0" y="18" font-family="Arial" font-size="18" font-weight="900" fill="#003087">Pay</text><text x="34" y="18" font-family="Arial" font-size="18" font-weight="900" fill="#009cde">Pal</text></svg>
+          </div>
+          <div class="pay-info">
+            <strong>PayPal</strong>
+            <span data-vi="Ví điện tử quốc tế" data-en="International e-wallet">Ví điện tử quốc tế</span>
+          </div>
+          <div class="pay-check"><i class="fas fa-check-circle"></i></div>
+        </div>
+      </label>
+
+      <label class="pay-option" for="payMomo">
+        <input type="radio" name="payMethod" id="payMomo" value="momo" onchange="selectPayMethod('momo')"/>
+        <div class="pay-option-card">
+          <div class="pay-logo momo-logo">
+            <svg viewBox="0 0 40 40" width="36" height="36"><circle cx="20" cy="20" r="20" fill="#ae2070"/><text x="20" y="26" text-anchor="middle" font-family="Arial" font-size="13" font-weight="900" fill="white">M</text></svg>
+          </div>
+          <div class="pay-info">
+            <strong>MoMo</strong>
+            <span data-vi="Ví điện tử MoMo" data-en="MoMo e-wallet">Ví điện tử MoMo</span>
+          </div>
+          <div class="pay-check"><i class="fas fa-check-circle"></i></div>
+        </div>
+      </label>
+
+    </div>
+  </div>
+
+  <!-- Card Details (shown only for Visa) -->
+  <div class="card-details" id="cardDetails" style="display:none">
+    <div class="card-form-row">
+      <div class="card-form-group">
+        <label data-vi="Số thẻ" data-en="Card number">Số thẻ</label>
+        <input type="text" id="cardNum" maxlength="19" placeholder="1234 5678 9012 3456" oninput="formatCardNum(this)"/>
+      </div>
+    </div>
+    <div class="card-form-row">
+      <div class="card-form-group">
+        <label data-vi="Tên chủ thẻ" data-en="Cardholder name">Tên chủ thẻ</label>
+        <input type="text" id="cardName" placeholder="NGUYEN VAN A"/>
+      </div>
+    </div>
+    <div class="card-form-row two-col">
+      <div class="card-form-group">
+        <label data-vi="Ngày hết hạn" data-en="Expiry">Ngày hết hạn</label>
+        <input type="text" id="cardExp" maxlength="5" placeholder="MM/YY" oninput="formatCardExp(this)"/>
+      </div>
+      <div class="card-form-group">
+        <label>CVV</label>
+        <input type="text" id="cardCvv" maxlength="3" placeholder="123"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- MoMo QR (shown only for MoMo) -->
+  <div class="momo-qr" id="momoQr" style="display:none">
+    <div class="qr-box">
+      <svg viewBox="0 0 120 120" width="120" height="120">
+        <rect width="120" height="120" fill="white" rx="8"/>
+        <!-- Fake QR pattern -->
+        <rect x="10" y="10" width="30" height="30" fill="#ae2070" rx="3"/>
+        <rect x="14" y="14" width="22" height="22" fill="white" rx="2"/>
+        <rect x="18" y="18" width="14" height="14" fill="#ae2070" rx="1"/>
+        <rect x="80" y="10" width="30" height="30" fill="#ae2070" rx="3"/>
+        <rect x="84" y="14" width="22" height="22" fill="white" rx="2"/>
+        <rect x="88" y="18" width="14" height="14" fill="#ae2070" rx="1"/>
+        <rect x="10" y="80" width="30" height="30" fill="#ae2070" rx="3"/>
+        <rect x="14" y="84" width="22" height="22" fill="white" rx="2"/>
+        <rect x="18" y="88" width="14" height="14" fill="#ae2070" rx="1"/>
+        <rect x="50" y="10" width="6" height="6" fill="#ae2070"/>
+        <rect x="60" y="10" width="6" height="6" fill="#ae2070"/>
+        <rect x="50" y="20" width="6" height="6" fill="#ae2070"/>
+        <rect x="64" y="22" width="6" height="6" fill="#ae2070"/>
+        <rect x="10" y="50" width="6" height="6" fill="#ae2070"/>
+        <rect x="20" y="54" width="6" height="6" fill="#ae2070"/>
+        <rect x="10" y="60" width="6" height="6" fill="#ae2070"/>
+        <rect x="22" y="65" width="6" height="6" fill="#ae2070"/>
+        <rect x="50" y="50" width="10" height="10" fill="#ae2070"/>
+        <rect x="65" y="50" width="6" height="6" fill="#ae2070"/>
+        <rect x="55" y="65" width="10" height="10" fill="#ae2070"/>
+        <rect x="70" y="60" width="6" height="6" fill="#ae2070"/>
+        <rect x="80" y="50" width="6" height="6" fill="#ae2070"/>
+        <rect x="90" y="55" width="6" height="6" fill="#ae2070"/>
+        <rect x="80" y="65" width="6" height="6" fill="#ae2070"/>
+        <rect x="95" y="62" width="6" height="6" fill="#ae2070"/>
+        <rect x="50" y="80" width="6" height="6" fill="#ae2070"/>
+        <rect x="60" y="85" width="6" height="6" fill="#ae2070"/>
+        <rect x="50" y="95" width="6" height="6" fill="#ae2070"/>
+        <rect x="64" y="92" width="6" height="6" fill="#ae2070"/>
+        <rect x="75" y="80" width="30" height="30" fill="none" stroke="#ae2070" stroke-width="2" rx="3"/>
+        <rect x="80" y="85" width="20" height="20" fill="#ae2070" rx="1"/>
+      </svg>
+    </div>
+    <p class="momo-label" data-vi="Quét mã để thanh toán qua MoMo" data-en="Scan QR to pay with MoMo">Quét mã để thanh toán qua MoMo</p>
+    <p class="momo-phone">📱 0901 234 567</p>
+  </div>
+
+  <!-- PayPal Email (shown only for PayPal) -->
+  <div class="paypal-info" id="paypalInfo" style="display:none">
+    <div class="paypal-icon">
+      <svg viewBox="0 0 100 36" width="90" height="32"><text x="0" y="28" font-family="Arial" font-size="28" font-weight="900" fill="#003087">Pay</text><text x="54" y="28" font-family="Arial" font-size="28" font-weight="900" fill="#009cde">Pal</text></svg>
+    </div>
+    <p class="paypal-email-label" data-vi="Đăng nhập vào tài khoản PayPal của bạn để thanh toán" data-en="Log in to your PayPal account to pay">Đăng nhập vào tài khoản PayPal của bạn để thanh toán</p>
+    <div class="paypal-field-group">
+      <input type="email" id="paypalEmail" placeholder="email@paypal.com"/>
+    </div>
+  </div>
+
+  <!-- COUPON / MÃ ƯU ĐÃI -->
+  <div class="coupon-section" id="couponSection">
+    <div class="coupon-header" onclick="toggleCouponInput()">
+      <span><i class="fas fa-ticket-alt"></i> Mã ưu đãi / Voucher</span>
+      <i class="fas fa-chevron-down coupon-chevron" id="couponChevron"></i>
+    </div>
+    <div class="coupon-input-wrap" id="couponInputWrap" style="display:none">
+      <div class="coupon-row">
+        <input type="text" id="couponCode" placeholder="Nhập mã (VD: BEEHOT50)" 
+               oninput="this.value=this.value.toUpperCase()"
+               onkeydown="if(event.key==='Enter') applyCoupon()"/>
+        <button class="coupon-apply-btn" onclick="applyCoupon()">Áp Dụng</button>
+      </div>
+      <div class="coupon-hints">
+        <span class="coupon-hint-tag" onclick="fillCoupon('BEEHOT50')">BEEHOT50</span>
+        <span class="coupon-hint-tag" onclick="fillCoupon('BEEFOOD30')">BEEFOOD30</span>
+        <span class="coupon-hint-tag" onclick="fillCoupon('NEWBEE20')">NEWBEE20</span>
+      </div>
+      <div class="coupon-result" id="couponResult" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- Total & Confirm -->
+  <div class="payment-footer">
+    <div class="payment-total-row">
+      <span id="foodTotalLabel">Tiền món:</span>
+      <span class="payment-food-amt" id="paymentFoodAmt">0đ</span>
+    </div>
+    <div class="payment-total-row ship-row" id="shipFeeRow" style="display:none">
+      <span id="shipFeeLabel">🛵 Phí giao hàng:</span>
+      <span class="payment-ship-amt" id="paymentShipAmt">0đ</span>
+    </div>
+    <div class="payment-total-row discount-row" id="discountRow" style="display:none">
+      <span id="discountLabel">🎟️ Giảm giá:</span>
+      <span class="payment-discount-amt" id="discountAmt" style="color:#16a34a;font-weight:800">-0đ</span>
+    </div>
+    <div class="payment-divider"></div>
+    <div class="payment-total-row grand">
+      <span id="grandTotalLabel">Tổng thanh toán:</span>
+      <strong class="payment-total-amt" id="paymentTotal">0đ</strong>
+    </div>
+    <div class="no-address-warn" id="noAddressWarn">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span id="noAddrText">Vui lòng nhập địa chỉ giao hàng trước khi đặt!</span>
+    </div>
+    <button class="btn-confirm-pay" onclick="confirmPayment()">
+      <span id="confirmBtnText">🚀 Xác Nhận Thanh Toán</span>
+      <i class="fas fa-lock"></i>
+    </button>
+    <p class="payment-secure-note"><i class="fas fa-shield-alt"></i> <span id="secureText">Thanh toán được bảo mật 256-bit SSL</span></p>
+  </div>
+
+  </div>
+</div>
+
+<!-- PARTY BOOKING MODAL -->
+<div class="party-overlay" id="partyOverlay" onclick="closeParty()"></div>
+<div class="party-modal" id="partyModal">
+  <div class="party-modal-inner">
+    <button class="party-close" onclick="closeParty()"><i class="fas fa-times"></i></button>
+
+    <!-- Hero banner -->
+    <div class="party-hero">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&h=260&fit=crop&crop=center" alt="Party"/>
+      <div class="party-hero-overlay">
+        <div class="party-hero-content">
+          <span style="font-size:2.2rem">🎂</span>
+          <h2>Đặt Tiệc Sinh Nhật</h2>
+          <p>BeeFood – Trọn niềm vui, ngập tràn hương vị!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="party-body">
+      <!-- Packages -->
+      <div class="party-packages">
+        <h4 class="party-section-title"><i class="fas fa-box-open"></i> Chọn Gói Tiệc</h4>
+        <div class="party-pkg-grid">
+          <label class="party-pkg" for="pkg1">
+            <input type="radio" name="partyPkg" id="pkg1" value="basic" checked/>
+            <div class="party-pkg-card">
+              <div class="party-pkg-icon">🎈</div>
+              <strong>Gói Cơ Bản</strong>
+              <span class="party-pkg-count">10–20 người</span>
+              <ul>
+                <li>10 Burger Classic</li>
+                <li>10 Gà Rán</li>
+                <li>20 Nước Ngọt</li>
+                <li>1 Bánh Kem 1kg</li>
+              </ul>
+              <div class="party-pkg-price">1.500.000đ</div>
+              <div class="party-pkg-check"><i class="fas fa-check-circle"></i></div>
+            </div>
+          </label>
+          <label class="party-pkg" for="pkg2">
+            <input type="radio" name="partyPkg" id="pkg2" value="standard"/>
+            <div class="party-pkg-card popular">
+              <div class="party-popular-badge">⭐ Phổ Biến</div>
+              <div class="party-pkg-icon">🎉</div>
+              <strong>Gói Tiêu Chuẩn</strong>
+              <span class="party-pkg-count">20–40 người</span>
+              <ul>
+                <li>20 Burger (tuỳ chọn)</li>
+                <li>20 Gà Rán Giòn</li>
+                <li>40 Nước + Kem Twist</li>
+                <li>1 Bánh Kem 2kg</li>
+                <li>Trang trí bàn tiệc</li>
+              </ul>
+              <div class="party-pkg-price">3.200.000đ</div>
+              <div class="party-pkg-check"><i class="fas fa-check-circle"></i></div>
+            </div>
+          </label>
+          <label class="party-pkg" for="pkg3">
+            <input type="radio" name="partyPkg" id="pkg3" value="premium"/>
+            <div class="party-pkg-card">
+              <div class="party-pkg-icon">👑</div>
+              <strong>Gói Premium</strong>
+              <span class="party-pkg-count">40–80 người</span>
+              <ul>
+                <li>40 Burger Double Stack</li>
+                <li>40 Gà Cay Mật Ong</li>
+                <li>80 Đồ uống tự chọn</li>
+                <li>Bánh Kem 4kg custom</li>
+                <li>Trang trí + MC tiệc</li>
+              </ul>
+              <div class="party-pkg-price">6.800.000đ</div>
+              <div class="party-pkg-check"><i class="fas fa-check-circle"></i></div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Info form -->
+      <div class="party-form-section">
+        <h4 class="party-section-title"><i class="fas fa-calendar-alt"></i> Thông Tin Đặt Tiệc</h4>
+        <div class="party-form-grid">
+          <div class="party-field">
+            <label><i class="fas fa-user"></i> Họ và tên <span class="req">*</span></label>
+            <input type="text" id="partyName" placeholder="Nguyễn Văn A"/>
+          </div>
+          <div class="party-field">
+            <label><i class="fas fa-phone"></i> Số điện thoại <span class="req">*</span></label>
+            <input type="tel" id="partyPhone" placeholder="0901 234 567"/>
+          </div>
+          <div class="party-field">
+            <label><i class="fas fa-calendar"></i> Ngày tổ chức <span class="req">*</span></label>
+            <input type="date" id="partyDate"/>
+          </div>
+          <div class="party-field">
+            <label><i class="fas fa-clock"></i> Giờ bắt đầu <span class="req">*</span></label>
+            <select id="partyTime">
+              <option value="">-- Chọn giờ --</option>
+              <option>09:00</option><option>10:00</option><option>11:00</option>
+              <option>12:00</option><option>13:00</option><option>14:00</option>
+              <option>15:00</option><option>16:00</option><option>17:00</option>
+              <option>18:00</option><option>19:00</option><option>20:00</option>
+            </select>
+          </div>
+          <div class="party-field">
+            <label><i class="fas fa-users"></i> Số lượng khách</label>
+            <input type="number" id="partyGuests" min="10" max="200" placeholder="VD: 30"/>
+          </div>
+          <div class="party-field">
+            <label><i class="fas fa-store"></i> Chi nhánh tổ chức</label>
+            <select id="partyBranch">
+              <option value="">-- Chọn chi nhánh --</option>
+              <option>BeeFood Chánh Hưng (Trụ Sở Chính)</option>
+              <option>BeeFood Quận 1</option>
+              <option>BeeFood Bình Thạnh</option>
+              <option>Tại địa điểm của bạn (ship đến)</option>
+            </select>
+          </div>
+          <div class="party-field full">
+            <label><i class="fas fa-birthday-cake"></i> Tên người được tặng & chủ đề bánh</label>
+            <input type="text" id="partyCakeMsg" placeholder="VD: Happy Birthday Minh! – Chủ đề siêu anh hùng"/>
+          </div>
+          <div class="party-field full">
+            <label><i class="fas fa-comment-dots"></i> Yêu cầu đặc biệt</label>
+            <textarea id="partyNote" rows="2" placeholder="Dị ứng thực phẩm, trang trí đặc biệt, không gian riêng..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info strip -->
+      <div class="party-info-strip">
+        <div class="party-info-item"><i class="fas fa-check-circle"></i> Đặt cọc 30% – xác nhận trong 2h</div>
+        <div class="party-info-item"><i class="fas fa-check-circle"></i> Huỷ miễn phí trước 48h</div>
+        <div class="party-info-item"><i class="fas fa-check-circle"></i> Hotline hỗ trợ 24/7</div>
+      </div>
+    </div>
+
+    <div class="party-footer">
+      <button class="party-cancel-btn" onclick="closeParty()">Huỷ</button>
+      <button class="party-submit-btn" onclick="submitParty()">
+        🎂 Xác Nhận Đặt Tiệc
+      </button>
+    </div>
+
+    <div class="party-success" id="partySuccess" style="display:none">
+      <div style="font-size:3.5rem">🎉</div>
+      <h3>Đặt Tiệc Thành Công!</h3>
+      <p>BeeFood sẽ liên hệ xác nhận trong vòng <strong>2 giờ</strong>.<br/>Chúc mừng sinh nhật thật vui! 🐝🎂</p>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ── COUPON SECTION ── */
+.coupon-section {
+  border: 1.5px dashed #e0e0e0; border-radius: 14px;
+  margin: 0 0 2px; overflow: hidden;
+  background: #fafafa;
+}
+.coupon-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 16px; cursor: pointer; font-weight: 700; font-size: .9rem;
+  color: #e8001d; user-select: none;
+  transition: background .15s;
+}
+.coupon-header:hover { background: #fff5f5; }
+.coupon-header i.fa-ticket-alt { margin-right: 7px; }
+.coupon-chevron { color: #999; font-size: .8rem; transition: transform .25s; }
+.coupon-chevron.open { transform: rotate(180deg); }
+.coupon-input-wrap { padding: 0 16px 14px; }
+.coupon-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.coupon-row input {
+  flex: 1; border: 1.5px solid #e0e0e0; border-radius: 10px;
+  padding: 10px 14px; font-size: .9rem; outline: none;
+  font-family: inherit; font-weight: 700; letter-spacing: .06em; color: #1a1a2e;
+  transition: border-color .2s;
+}
+.coupon-row input:focus { border-color: #e8001d; }
+.coupon-apply-btn {
+  padding: 10px 18px; border-radius: 10px; border: none;
+  background: #e8001d; color: #fff; font-weight: 800; font-size: .88rem;
+  cursor: pointer; white-space: nowrap; transition: background .2s;
+}
+.coupon-apply-btn:hover { background: #c0001a; }
+.coupon-hints { display: flex; gap: 7px; flex-wrap: wrap; }
+.coupon-hint-tag {
+  background: #fff0f0; color: #e8001d; border: 1px solid #fcc;
+  font-size: .75rem; font-weight: 800; padding: 4px 11px; border-radius: 20px;
+  cursor: pointer; letter-spacing: .04em; transition: background .15s;
+}
+.coupon-hint-tag:hover { background: #ffe0e0; }
+.coupon-result {
+  margin-top: 10px; padding: 10px 14px; border-radius: 10px;
+  font-size: .85rem; font-weight: 700;
+}
+.coupon-result.success { background: #f0fdf4; color: #16a34a; border: 1.5px solid #bbf7d0; }
+.coupon-result.error { background: #fff5f5; color: #e8001d; border: 1.5px solid #fecaca; }
+
+/* ── PARTY MODAL ── */
+.party-overlay { display:none; position:fixed; inset:0; background:rgba(10,10,30,.6); backdrop-filter:blur(5px); z-index:10500; }
+.party-overlay.open { display:block; }
+.party-modal {
+  display:none; position:fixed; top:50%; left:50%;
+  transform:translate(-50%,-60%);
+  z-index:10501; width:96%; max-width:820px;
+  max-height:92vh; overflow:hidden;
+  background:#fff; border-radius:28px;
+  box-shadow:0 28px 80px rgba(0,0,0,.25);
+  transition:opacity .3s, transform .3s; opacity:0;
+  flex-direction:column;
+}
+.party-modal.open { display:flex; opacity:1; transform:translate(-50%,-50%); }
+.party-modal-inner { overflow-y:auto; flex:1; scrollbar-width:thin; position:relative; }
+.party-close {
+  position:absolute; top:14px; right:14px; z-index:10;
+  background:rgba(255,255,255,.9); border:none; width:36px; height:36px;
+  border-radius:50%; cursor:pointer; font-size:1rem; color:#555;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.15); transition:background .2s;
+}
+.party-close:hover { background:#e8001d; color:#fff; }
+
+.party-hero { position:relative; height:180px; overflow:hidden; }
+.party-hero img { width:100%; height:100%; object-fit:cover; filter:brightness(.5); }
+.party-hero-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+.party-hero-content { text-align:center; color:#fff; }
+.party-hero-content h2 { font-size:1.7rem; font-weight:900; text-shadow:0 2px 12px rgba(0,0,0,.4); }
+.party-hero-content p { font-size:.9rem; opacity:.85; margin-top:4px; }
+
+.party-body { padding:24px 28px; display:flex; flex-direction:column; gap:22px; }
+.party-section-title { font-size:1rem; font-weight:900; color:#1a1a2e; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.party-section-title i { color:#e8001d; }
+
+/* Packages */
+.party-pkg-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+@media(max-width:600px){ .party-pkg-grid { grid-template-columns:1fr; } }
+.party-pkg input { display:none; }
+.party-pkg-card {
+  border:2px solid #e8e8e8; border-radius:18px; padding:16px 14px;
+  cursor:pointer; position:relative; transition:border-color .2s, box-shadow .2s;
+  display:flex; flex-direction:column; gap:6px;
+}
+.party-pkg input:checked + .party-pkg-card { border-color:#e8001d; box-shadow:0 0 0 3px rgba(232,0,29,.12); }
+.party-pkg-card.popular { border-color:#FFD100; }
+.party-pkg input:checked + .party-pkg-card.popular { border-color:#FFD100; box-shadow:0 0 0 3px rgba(255,209,0,.2); }
+.party-popular-badge { position:absolute; top:-10px; left:50%; transform:translateX(-50%); background:#FFD100; color:#1a1a2e; font-size:.7rem; font-weight:900; padding:3px 12px; border-radius:20px; white-space:nowrap; }
+.party-pkg-icon { font-size:1.8rem; }
+.party-pkg-card strong { font-size:.95rem; font-weight:900; color:#1a1a2e; }
+.party-pkg-count { font-size:.75rem; color:#999; font-weight:600; }
+.party-pkg-card ul { list-style:none; margin:4px 0; display:flex; flex-direction:column; gap:3px; }
+.party-pkg-card ul li { font-size:.78rem; color:#666; }
+.party-pkg-card ul li::before { content:'✓ '; color:#e8001d; font-weight:800; }
+.party-pkg-price { font-size:1.05rem; font-weight:900; color:#e8001d; margin-top:4px; }
+.party-pkg-check { display:none; position:absolute; top:12px; right:12px; color:#e8001d; font-size:1.1rem; }
+.party-pkg input:checked + .party-pkg-card .party-pkg-check { display:block; }
+
+/* Party form */
+.party-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:540px){ .party-form-grid { grid-template-columns:1fr; } }
+.party-field { display:flex; flex-direction:column; gap:5px; }
+.party-field.full { grid-column:1/-1; }
+.party-field label { font-size:.8rem; font-weight:700; color:#555; display:flex; align-items:center; gap:6px; }
+.party-field label i { color:#e8001d; width:14px; }
+.req { color:#e8001d; }
+.party-field input, .party-field select, .party-field textarea {
+  border:1.5px solid #e0e0e0; border-radius:10px; padding:9px 13px;
+  font-size:.88rem; font-family:inherit; outline:none; color:#1a1a2e;
+  background:#fafafa; transition:border-color .2s;
+}
+.party-field input:focus, .party-field select:focus, .party-field textarea:focus { border-color:#e8001d; background:#fff; }
+.party-field textarea { resize:vertical; }
+
+/* Info strip */
+.party-info-strip { background:#fff8f0; border-radius:12px; padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; }
+.party-info-item { font-size:.8rem; font-weight:700; color:#b45309; display:flex; align-items:center; gap:6px; }
+.party-info-item i { color:#e8001d; }
+
+/* Footer */
+.party-footer { display:flex; justify-content:flex-end; gap:12px; padding:20px 28px; border-top:1px solid #f0f0f0; position:sticky; bottom:0; background:#fff; }
+.party-cancel-btn { padding:11px 24px; border-radius:30px; border:1.5px solid #ddd; background:#fff; color:#666; font-weight:700; cursor:pointer; font-size:.9rem; }
+.party-cancel-btn:hover { background:#f5f5f5; }
+.party-submit-btn { padding:12px 28px; border-radius:30px; border:none; background:linear-gradient(135deg,#e8001d,#ff4444); color:#fff; font-weight:800; cursor:pointer; font-size:.95rem; box-shadow:0 4px 16px rgba(232,0,29,.35); transition:box-shadow .2s, transform .2s; }
+.party-submit-btn:hover { box-shadow:0 8px 24px rgba(232,0,29,.45); transform:translateY(-2px); }
+
+.party-success { text-align:center; padding:40px 20px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+.party-success h3 { font-size:1.5rem; font-weight:900; color:#1a1a2e; }
+.party-success p { color:#777; font-size:.95rem; line-height:1.6; }
+</style>
+
+<script>
+/* ── COUPON ── */
+var _couponCodes = {
+  'BEEHOT50': { type: 'percent', value: 50, label: '🎉 Giảm 50% tiền món!' },
+  'BEEFOOD30': { type: 'percent', value: 30, label: '🎁 Giảm 30% tiền món!' },
+  'NEWBEE20': { type: 'percent', value: 20, label: '🐝 Giảm 20% cho khách mới!' },
+};
+var _appliedCoupon = null;
+
+function toggleCouponInput() {
+  var wrap = document.getElementById('couponInputWrap');
+  var chevron = document.getElementById('couponChevron');
+  var open = wrap.style.display === 'none';
+  wrap.style.display = open ? 'block' : 'none';
+  chevron.classList.toggle('open', open);
+}
+function fillCoupon(code) {
+  document.getElementById('couponCode').value = code;
+  applyCoupon();
+}
+function applyCoupon() {
+  var code = (document.getElementById('couponCode').value || '').trim().toUpperCase();
+  var result = document.getElementById('couponResult');
+  result.style.display = 'block';
+  if (_couponCodes[code]) {
+    _appliedCoupon = { code: code, ..._couponCodes[code] };
+    result.className = 'coupon-result success';
+    result.innerHTML = '<i class="fas fa-check-circle"></i> ' + _couponCodes[code].label + ' (Mã: ' + code + ')';
+    updatePaymentTotals();
+  } else {
+    _appliedCoupon = null;
+    result.className = 'coupon-result error';
+    result.innerHTML = '<i class="fas fa-times-circle"></i> Mã không hợp lệ hoặc đã hết hạn!';
+    updatePaymentTotals();
+  }
+}
+function updatePaymentTotals() {
+  var foodAmt = window._cartFoodTotal || 0;
+  var shipAmt = window._cartShipFee || 0;
+  var discount = 0;
+  if (_appliedCoupon) {
+    if (_appliedCoupon.type === 'percent') discount = Math.round(foodAmt * _appliedCoupon.value / 100);
+    if (_appliedCoupon.type === 'fixed') discount = Math.min(_appliedCoupon.value, foodAmt);
+  }
+  var discRow = document.getElementById('discountRow');
+  var discAmt = document.getElementById('discountAmt');
+  if (discount > 0) {
+    discRow.style.display = 'flex';
+    discAmt.textContent = '-' + discount.toLocaleString('vi-VN') + 'đ';
+  } else {
+    discRow.style.display = 'none';
+  }
+  var grand = Math.max(0, foodAmt - discount) + shipAmt;
+  var el = document.getElementById('paymentTotal');
+  if (el) el.textContent = grand.toLocaleString('vi-VN') + 'đ';
+  window._couponDiscount = discount;
+}
+
+// Hook into existing openPayment to store food total for coupon calc
+var _origOpenPayment = window.openPayment;
+window.openPayment = function() {
+  _appliedCoupon = null;
+  window._couponDiscount = 0;
+  var r = document.getElementById('couponResult');
+  if(r){ r.style.display='none'; r.textContent=''; }
+  var inp = document.getElementById('couponCode');
+  if(inp) inp.value = '';
+  var wrap = document.getElementById('couponInputWrap');
+  if(wrap) wrap.style.display = 'none';
+  var chev = document.getElementById('couponChevron');
+  if(chev) chev.classList.remove('open');
+  var discRow = document.getElementById('discountRow');
+  if(discRow) discRow.style.display = 'none';
+  if(typeof _origOpenPayment === 'function') _origOpenPayment();
+  // Store food total after original runs
+  setTimeout(function(){
+    var el = document.getElementById('paymentFoodAmt');
+    if(el){
+      var txt = el.textContent.replace(/[^\d]/g,'');
+      window._cartFoodTotal = parseInt(txt)||0;
+    }
+    var sel = document.getElementById('paymentShipAmt');
+    if(sel){
+      var t2 = sel.textContent.replace(/[^\d]/g,'');
+      window._cartShipFee = parseInt(t2)||0;
+    }
+  }, 100);
+};
+
+/* ── PARTY BOOKING ── */
+function openPartyModal() {
+  document.getElementById('partyOverlay').classList.add('open');
+  document.getElementById('partyModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('partySuccess').style.display = 'none';
+  document.querySelector('.party-body').style.display = '';
+  document.querySelector('.party-footer').style.display = '';
+  // Set min date to tomorrow
+  var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  var d = tomorrow.toISOString().split('T')[0];
+  var pd = document.getElementById('partyDate');
+  if(pd){ pd.min = d; pd.value = ''; }
+}
+function closeParty() {
+  document.getElementById('partyOverlay').classList.remove('open');
+  document.getElementById('partyModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function submitParty() {
+  var name = (document.getElementById('partyName').value||'').trim();
+  var phone = (document.getElementById('partyPhone').value||'').trim();
+  var date = (document.getElementById('partyDate').value||'').trim();
+  var time = (document.getElementById('partyTime').value||'').trim();
+  if(!name||!phone||!date||!time){
+    alert('Vui lòng điền đầy đủ: Họ tên, Số điện thoại, Ngày và Giờ tổ chức!');
+    return;
+  }
+  document.querySelector('.party-body').style.display = 'none';
+  document.querySelector('.party-footer').style.display = 'none';
+  document.getElementById('partySuccess').style.display = 'flex';
+  setTimeout(closeParty, 3500);
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeParty(); } });
+</script>
+<div class="track-overlay" id="trackOverlay"></div>
+<div class="track-modal" id="trackModal">
+  <div class="track-header">
+    <div class="track-header-left">
+      <div class="track-logo-bee">🐝</div>
+      <div>
+        <h3 id="trackTitle">Đơn Hàng Đã Đặt!</h3>
+        <p class="track-order-id" id="trackOrderId"></p>
+      </div>
+    </div>
+    <button class="track-close-btn" id="trackCloseBtn" onclick="closeTracking()" style="display:none">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="track-info-bar">
+    <div class="track-info-item">
+      <span class="tinfo-label" id="tLabelTotal">Tổng tiền</span>
+      <span class="tinfo-val red" id="trackTotal"></span>
+    </div>
+    <div class="track-info-sep"></div>
+    <div class="track-info-item">
+      <span class="tinfo-label" id="tLabelPay">Thanh toán</span>
+      <span class="tinfo-val" id="trackPayMethod"></span>
+    </div>
+    <div class="track-info-sep"></div>
+    <div class="track-info-item">
+      <span class="tinfo-label" id="tLabelEta">Dự kiến</span>
+      <span class="tinfo-val" id="trackEta"></span>
+    </div>
+  </div>
+  <div class="shipper-card" id="shipperCard" style="display:none">
+    <img class="shipper-avatar" id="shipperAvatar" src="" alt="Shipper"/>
+    <div class="shipper-info">
+      <strong id="shipperName"></strong>
+      <span id="shipperBike"></span>
+      <span class="shipper-rating">⭐ <span id="shipperRating"></span></span>
+    </div>
+    <div class="shipper-actions">
+      <a class="shipper-call" id="shipperPhone" href="#"><i class="fas fa-phone"></i></a>
+    </div>
+  </div>
+  <div class="track-status-badge" id="trackStatusBadge">
+    <span class="tsb-icon" id="tsbIcon">⏳</span>
+    <span class="tsb-text" id="tsbText">Đang xử lý đơn hàng...</span>
+  </div>
+  <div class="track-timeline" id="trackTimeline">
+    <div class="tl-item done" id="tl0">
+      <div class="tl-dot"><i class="fas fa-check"></i></div>
+      <div class="tl-content">
+        <strong id="tl0-title">✅ Đơn hàng đã được xác nhận</strong>
+        <span id="tl0-sub">BeeFood đã nhận đơn của bạn</span>
+        <time id="tl0-time"></time>
+      </div>
+    </div>
+    <div class="tl-item" id="tl1">
+      <div class="tl-dot"><i class="fas fa-fire"></i></div>
+      <div class="tl-content">
+        <strong id="tl1-title">👨‍🍳 Nhà bếp đang chuẩn bị món</strong>
+        <span id="tl1-sub">Đầu bếp đang nấu món cho bạn</span>
+        <time id="tl1-time"></time>
+      </div>
+    </div>
+    <div class="tl-item" id="tl2">
+      <div class="tl-dot"><i class="fas fa-check-double"></i></div>
+      <div class="tl-content">
+        <strong id="tl2-title">🍔 Món đã nấu xong</strong>
+        <span id="tl2-sub">Đóng gói và chờ shipper lấy hàng</span>
+        <time id="tl2-time"></time>
+      </div>
+    </div>
+    <div class="tl-item" id="tl3">
+      <div class="tl-dot"><i class="fas fa-motorcycle"></i></div>
+      <div class="tl-content">
+        <strong id="tl3-title">🛵 Shipper đã lấy hàng</strong>
+        <span id="tl3-sub">Shipper đang trên đường đến chỗ bạn</span>
+        <time id="tl3-time"></time>
+      </div>
+    </div>
+    <div class="tl-item" id="tl4">
+      <div class="tl-dot"><i class="fas fa-map-marker-alt"></i></div>
+      <div class="tl-content">
+        <strong id="tl4-title">📍 Shipper đang đến gần</strong>
+        <span id="tl4-sub">Khoảng 5 phút nữa sẽ đến</span>
+        <time id="tl4-time"></time>
+      </div>
+    </div>
+    <div class="tl-item" id="tl5">
+      <div class="tl-dot"><i class="fas fa-star"></i></div>
+      <div class="tl-content">
+        <strong id="tl5-title">🎉 Giao hàng thành công!</strong>
+        <span id="tl5-sub">Chúc bạn ngon miệng! 🐝</span>
+        <time id="tl5-time"></time>
+      </div>
+    </div>
+  </div>
+  <div class="track-rating" id="trackRating" style="display:none">
+    <p id="rateLabel">Bạn cảm thấy thế nào về đơn hàng này?</p>
+    <div class="star-row" id="starRow">
+      <span class="star" onclick="rateStar(1)">★</span>
+      <span class="star" onclick="rateStar(2)">★</span>
+      <span class="star" onclick="rateStar(3)">★</span>
+      <span class="star" onclick="rateStar(4)">★</span>
+      <span class="star" onclick="rateStar(5)">★</span>
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:14px" onclick="closeTracking()" id="doneBtn">Đóng 🐝</button>
+  </div>
+</div>
+
+<!-- NEWS ARTICLE MODAL -->
+<div class="news-overlay" id="newsOverlay" onclick="closeNewsModal()"></div>
+<div class="news-modal" id="newsModal">
+  <div class="news-modal-inner">
+    <button class="news-modal-close" onclick="closeNewsModal()"><i class="fas fa-times"></i></button>
+    <div class="news-modal-hero">
+      <img id="newsModalImg" src="" alt=""/>
+      <div class="news-modal-hero-overlay"></div>
+      <div class="news-modal-meta">
+        <span class="news-modal-tag">📰 Tin Tức</span>
+        <span class="news-modal-date" id="newsModalDate"></span>
+      </div>
+    </div>
+    <div class="news-modal-body">
+      <h2 id="newsModalTitle"></h2>
+      <div class="news-modal-content" id="newsModalContent"></div>
+      <div class="news-modal-footer">
+        <button class="news-share-btn" onclick="closeNewsModal()"><i class="fas fa-arrow-left"></i> Quay lại</button>
+        <button class="news-share-btn red" onclick="addToCart('BeeFood Special',79000); closeNewsModal()"><i class="fas fa-shopping-cart"></i> Đặt Hàng Ngay</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BACK TO TOP BUTTON -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Lên đầu trang">
+  <svg class="btt-ring" viewBox="0 0 48 48">
+    <circle class="btt-track" cx="24" cy="24" r="20" fill="none" stroke-width="3"/>
+    <circle class="btt-progress" id="bttProgress" cx="24" cy="24" r="20" fill="none" stroke-width="3"/>
+  </svg>
+  <i class="fas fa-chevron-up btt-icon"></i>
+</button>
+
+<style>
+/* ===== NEWS MODAL ===== */
+.news-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+  z-index: 10000; opacity: 0; pointer-events: none;
+  transition: opacity 0.35s;
+  backdrop-filter: blur(4px);
+}
+.news-overlay.active { opacity: 1; pointer-events: auto; }
+
+.news-modal {
+  position: fixed; top: 50%; left: 50%; z-index: 10001;
+  transform: translate(-50%, -46%) scale(0.95);
+  width: min(720px, 95vw); max-height: 88vh;
+  background: #fff; border-radius: 24px;
+  overflow: hidden; opacity: 0; pointer-events: none;
+  transition: all 0.4s cubic-bezier(.34,1.56,.64,1);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+}
+.news-modal.active {
+  opacity: 1; pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+.news-modal-inner { overflow-y: auto; max-height: 88vh; }
+.news-modal-close {
+  position: absolute; top: 14px; right: 14px; z-index: 10;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(0,0,0,0.45); color: #fff;
+  border: none; cursor: pointer; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.news-modal-close:hover { background: #e8001d; }
+.news-modal-hero { position: relative; height: 260px; overflow: hidden; }
+.news-modal-hero img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 6s ease;
+}
+.news-modal.active .news-modal-hero img { transform: scale(1.04); }
+.news-modal-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.6));
+}
+.news-modal-meta {
+  position: absolute; bottom: 16px; left: 20px;
+  display: flex; gap: 10px; align-items: center;
+}
+.news-modal-tag {
+  background: #e8001d; color: #fff;
+  font-size: 0.72rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 20px; letter-spacing: .3px;
+}
+.news-modal-date {
+  color: rgba(255,255,255,0.9); font-size: 0.8rem; font-weight: 600;
+}
+.news-modal-body { padding: 28px 32px 32px; }
+.news-modal-body h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.55rem; color: #1a1a2e;
+  line-height: 1.3; margin-bottom: 18px;
+}
+.news-modal-content { color: #444; line-height: 1.85; font-size: 0.95rem; }
+.news-modal-content p { margin-bottom: 14px; }
+.news-modal-content .highlight-quote {
+  border-left: 4px solid #e8001d;
+  padding: 12px 18px; background: #fff5f5;
+  border-radius: 0 12px 12px 0; margin: 18px 0;
+  font-style: italic; color: #c0001a; font-weight: 600;
+}
+.news-modal-footer {
+  display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;
+}
+.news-share-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: 50px; font-size: 0.88rem;
+  font-weight: 700; cursor: pointer; border: 2px solid #e0e0e0;
+  background: #fff; color: #555; transition: all 0.2s;
+}
+.news-share-btn:hover { border-color: #bbb; background: #f5f5f5; }
+.news-share-btn.red { background: linear-gradient(135deg,#e8001d,#ff4d6d); color: #fff; border: none; }
+.news-share-btn.red:hover { box-shadow: 0 4px 16px rgba(232,0,29,0.4); transform: translateY(-1px); }
+</style>
+
+<style>
+.back-to-top {
+  position: fixed;
+  bottom: 32px;
+  right: 28px;
+  z-index: 9999;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a1a2e, #2d2d4e);
+  color: #fff;
+  border: none;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.3), 0 0 0 0 rgba(232,0,29,0.4);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(24px) scale(0.85);
+  transition: opacity 0.4s, transform 0.4s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s;
+  pointer-events: none;
+}
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.back-to-top:hover {
+  box-shadow: 0 8px 30px rgba(232,0,29,0.5), 0 0 0 6px rgba(232,0,29,0.12);
+  transform: translateY(-3px) scale(1.05);
+}
+.back-to-top:active { transform: scale(0.95); }
+.btt-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.btt-track { stroke: rgba(255,255,255,0.12); }
+.btt-progress {
+  stroke: url(#bttGrad);
+  stroke-dasharray: 125.66;
+  stroke-dashoffset: 125.66;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+.btt-icon {
+  position: relative;
+  z-index: 2;
+  animation: none;
+}
+.back-to-top:hover .btt-icon {
+  animation: bounceUp 0.5s ease infinite alternate;
+}
+@keyframes bounceUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-3px); }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="bttGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD100"/>
+      <stop offset="100%" style="stop-color:#e8001d"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<script>
+(function(){
+  var btn = document.getElementById('backToTop');
+  var prog = document.getElementById('bttProgress');
+  var circumference = 125.66;
+  window.addEventListener('scroll', function(){
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? scrollTop / docHeight : 0;
+    var offset = circumference * (1 - pct);
+    if(prog) prog.style.strokeDashoffset = offset;
+    if(scrollTop > 100){
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  }, {passive: true});
+})();
+</script>
+
+<script src="js/main.js"></script>
+
+<script>
+// ===== REVIEW CAROUSEL =====
+(function(){
+  var track = document.getElementById('reviewTrack');
+  var dotsWrap = document.getElementById('reviewDots');
+  if(!track) return;
+  var cards = track.querySelectorAll('.review-card2');
+  var visibleCount = window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
+  var total = cards.length;
+  var current = 0;
+  var maxIdx = total - visibleCount;
+
+  // Build dots
+  for(var i = 0; i <= maxIdx; i++){
+    var d = document.createElement('div');
+    d.className = 'review-dot' + (i===0?' active':'');
+    d.setAttribute('data-i', i);
+    d.onclick = function(){ goTo(+this.getAttribute('data-i')); };
+    dotsWrap.appendChild(d);
+  }
+
+  function goTo(idx){
+    current = Math.max(0, Math.min(idx, maxIdx));
+    var cardW = cards[0].offsetWidth + 20;
+    track.style.transform = 'translateX(-' + (current * cardW) + 'px)';
+    document.querySelectorAll('.review-dot').forEach(function(d,i){ d.classList.toggle('active', i===current); });
+  }
+
+  window.reviewSlide = function(dir){ goTo(current + dir); };
+
+  // Auto play
+  var timer = setInterval(function(){ goTo(current >= maxIdx ? 0 : current + 1); }, 4000);
+  track.parentElement.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  track.parentElement.addEventListener('mouseleave', function(){
+    timer = setInterval(function(){ goTo(current >= maxIdx ? 0 : current + 1); }, 4000);
+  });
+
+  window.addEventListener('resize', function(){
+    visibleCount = window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
+    maxIdx = total - visibleCount;
+    goTo(0);
+  });
+})();
+
+// ===== SHIPPER SHOWCASE =====
+(function(){
+  var grid = document.getElementById('shipperGrid');
+  if(!grid) return;
+  var shippers = [
+    { name: 'Minh Tuấn', photo: 'https://randomuser.me/api/portraits/men/11.jpg', trips: '1.240 chuyến', rating: '★ 4.97', badge: 'TOP' },
+    { name: 'Hoàng Sơn', photo: 'https://randomuser.me/api/portraits/men/28.jpg', trips: '980 chuyến', rating: '★ 4.95', badge: 'NHANH' },
+    { name: 'Văn Đức',   photo: 'https://randomuser.me/api/portraits/men/36.jpg', trips: '2.100 chuyến', rating: '★ 4.98', badge: 'ACE' },
+    { name: 'Quang Huy', photo: 'https://randomuser.me/api/portraits/men/49.jpg', trips: '750 chuyến', rating: '★ 4.93', badge: '' },
+    { name: 'Thành Nam', photo: 'https://randomuser.me/api/portraits/men/62.jpg', trips: '1.560 chuyến', rating: '★ 4.96', badge: 'TOP' },
+    { name: 'Bảo Long',  photo: 'https://randomuser.me/api/portraits/men/71.jpg', trips: '880 chuyến', rating: '★ 4.94', badge: '' },
+    { name: 'Trí Dũng',  photo: 'https://randomuser.me/api/portraits/men/83.jpg', trips: '1.890 chuyến', rating: '★ 4.99', badge: 'ACE' },
+    { name: 'Việt Anh',  photo: 'https://randomuser.me/api/portraits/men/92.jpg', trips: '640 chuyến', rating: '★ 4.91', badge: '' },
+  ];
+
+  // Shuffle randomly each load
+  shippers.sort(function(){ return Math.random() - 0.5; });
+
+  shippers.forEach(function(s){
+    var div = document.createElement('div');
+    div.className = 'shipper-card';
+    div.innerHTML =
+      '<img class="shipper-photo" src="' + s.photo + '" alt="' + s.name + '" onerror="this.src=\'https://ui-avatars.com/api/?name=' + encodeURIComponent(s.name) + '&background=e8001d&color=fff&size=62\'"/>' +
+      '<span class="shipper-name">' + s.name + '</span>' +
+      '<span class="shipper-trips">' + s.trips + '</span>' +
+      '<span class="shipper-rating">' + s.rating + '</span>' +
+      (s.badge ? '<span class="shipper-badge">' + s.badge + '</span>' : '');
+    grid.appendChild(div);
+  });
+})();
+var newsArticles = [
+  {
+    title: "BeeFood khai trương chi nhánh mới tại Thủ Đức",
+    date: "15/05/2025",
+    img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=400&fit=crop",
+    content: `
+      <p>BeeFood chính thức khai trương chi nhánh thứ 4 tại khu vực Thủ Đức – TP. Hồ Chí Minh vào ngày 15/05/2025. Đây là bước tiến lớn trong chiến lược mở rộng toàn thành phố của thương hiệu đồ ăn nhanh được yêu thích nhất miền Nam.</p>
+      <div class="highlight-quote">"Chúng tôi muốn mang BeeFood đến gần hơn với từng gia đình Sài Gòn – nhanh hơn, tiện lợi hơn và ngon hơn mỗi ngày." – Đại diện BeeFood</div>
+      <p>Chi nhánh mới tọa lạc tại trung tâm khu đô thị mới Thủ Đức với không gian rộng hơn 300m², sức chứa lên đến 120 khách. Nội thất được thiết kế theo phong cách hiện đại, trẻ trung với tông màu vàng – đỏ đặc trưng của BeeFood.</p>
+      <p>Đặc biệt, trong tuần khai trương từ 15 – 22/05/2025, BeeFood Thủ Đức áp dụng ưu đãi giảm 20% toàn bộ thực đơn và tặng combo miễn phí cho 100 khách đầu tiên mỗi ngày. Đừng bỏ lỡ cơ hội này!</p>
+      <p>🏠 Địa chỉ: 88 Võ Văn Ngân, Phường Bình Thọ, TP. Thủ Đức<br>⏰ Giờ mở cửa: 6:00 – 23:00 hàng ngày</p>
+    `
+  },
+  {
+    title: "Ra mắt menu mùa hè 2025 với 5 món mới",
+    date: "01/05/2025",
+    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&h=400&fit=crop",
+    content: `
+      <p>Mùa hè 2025 đã đến, và BeeFood chuẩn bị một bữa tiệc hương vị đặc biệt với 5 món mới hoàn toàn trong menu – được nghiên cứu và thử nghiệm suốt 6 tháng bởi đội ngũ đầu bếp hàng đầu của thương hiệu.</p>
+      <div class="highlight-quote">5 món mới đều được truyền cảm hứng từ hương vị nhiệt đới đặc trưng của Việt Nam, kết hợp tinh tế với phong cách fast food hiện đại.</div>
+      <p><strong>5 món mới nổi bật gồm:</strong></p>
+      <p>🍋 <strong>Burger Xoài Cay</strong> – lớp sốt xoài nhiệt đới cay nhẹ hòa quyện với gà chiên giòn<br>
+      🥭 <strong>Gà Rán Sốt Chanh Dây</strong> – chua ngọt, thơm phức, hoàn hảo cho ngày hè<br>
+      🍹 <strong>Trà Sữa BeeFood Đặc Biệt</strong> – phiên bản giới hạn mùa hè<br>
+      🧊 <strong>Kem Mochi Bee</strong> – kem Nhật vỏ mochi dẻo mềm<br>
+      🌮 <strong>Wrap Rau Củ Nướng</strong> – lựa chọn healthy cho thực đơn mùa hè</p>
+      <p>Menu mới có mặt tại tất cả các chi nhánh BeeFood từ ngày 01/05/2025. Thử ngay và chia sẻ cảm nhận của bạn với BeeFood nhé!</p>
+    `
+  },
+  {
+    title: "BeeFood đạt giải thưởng 'Thương hiệu yêu thích 2025'",
+    date: "20/04/2025",
+    img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&h=400&fit=crop",
+    content: `
+      <p>Tại lễ trao giải "Top 10 Thương Hiệu Yêu Thích 2025" do Hiệp hội Doanh nghiệp TP.HCM tổ chức, BeeFood vinh dự nhận giải thưởng danh giá nhất hạng mục <strong>Thương Hiệu Ẩm Thực Được Yêu Thích Nhất</strong>.</p>
+      <div class="highlight-quote">"Giải thưởng này là món quà ý nghĩa nhất mà hơn 1 triệu khách hàng đã trao tặng cho chúng tôi. Đây là động lực để BeeFood không ngừng cải thiện chất lượng." – CEO BeeFood</div>
+      <p>Theo khảo sát từ hơn 50.000 người tiêu dùng tại TP.HCM, BeeFood dẫn đầu về các tiêu chí: <strong>hương vị</strong> (9.1/10), <strong>tốc độ giao hàng</strong> (8.8/10) và <strong>giá trị đồng tiền</strong> (9.3/10).</p>
+      <p>Nhân dịp đặc biệt này, BeeFood gửi lời cảm ơn chân thành đến toàn bộ khách hàng đã đồng hành trong suốt hành trình 5 năm phát triển. Để tri ân, BeeFood tặng voucher giảm 15% cho tất cả đơn hàng trong tháng 5/2025.</p>
+      <p>🎁 Nhập mã <strong style="color:#e8001d">YEUTHICH2025</strong> khi đặt hàng để nhận ưu đãi!</p>
+    `
+  }
+];
+
+function openNewsModal(idx) {
+  var article = newsArticles[idx];
+  document.getElementById('newsModalImg').src = article.img;
+  document.getElementById('newsModalDate').textContent = article.date;
+  document.getElementById('newsModalTitle').textContent = article.title;
+  document.getElementById('newsModalContent').innerHTML = article.content;
+  document.getElementById('newsOverlay').classList.add('active');
+  document.getElementById('newsModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeNewsModal() {
+  document.getElementById('newsOverlay').classList.remove('active');
+  document.getElementById('newsModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeNewsModal();
+});
+
+// ===== GLOBAL CLICK SOUND =====
+document.addEventListener('click', function(e) {
+  var el = e.target.closest('button, .pay-option-card, .nav-links a, .combo-btn, .order-btn, .cart-btn, .news-card, .review-nav, .promo-cta-btn, .party-pkg-card, .news-share-btn, .back-to-top, .lang-opt, .hamburger, .star, .shipper-card, .service-card, .store-card');
+  if (!el) return;
+  var isCartBtn = e.target.closest('[onclick*="addToCart"]');
+  if (!isCartBtn) BeeSound.click();
+}, { passive: true });
+</script>
+</body>
+</html>
